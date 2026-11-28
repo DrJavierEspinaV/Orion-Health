@@ -8,6 +8,7 @@ const axial=[
 ['Br','Bregma frontal','Intersección anatómica de suturas coronal y sagital; identificar su proyección, no el vértice craneal.','0'],
 ['Od','Odontoides frontal','Centro del extremo superior identificable de la apófisis odontoides de C2.','0']];
 for(const item of axial)if(!F100_CATALOG.some(x=>x[0]===item[0]))F100_CATALOG.push(item);
+const order=['Br','Cg','Od','ANS','Me','ZR','ZL','ZAR','ZAL','LoR','LoL','NCR','NCL','JR','JL','CoR','CoL','AgR','AgL','U6R','U6L','L6R','L6L','U1m','L1m'];F100_CATALOG.sort((a,b)=>(order.includes(a[0])?order.indexOf(a[0]):999)-(order.includes(b[0])?order.indexOf(b[0]):999));
 const guides={
 Br:{region:'Bóveda craneal: proyección de la unión coronal–sagital.',steps:['Revise la inclusión de toda la bóveda.','Busque evidencia radiográfica de la intersección sutural.','Si no puede distinguirla, registre no identificable; no use el vértice como sustituto.'],avoid:'Vértice craneal, centro geométrico de la bóveda.',check:'No inferir desde Cg, Od, ANS o Me.',source:'Convención anatómica ORION provisional; reproducibilidad PA pendiente.'},
 Od:{region:'Columna cervical superior, apófisis odontoides de C2.',steps:['Localice C2 y la región del atlas.','Distinga el extremo superior de la odontoides de las superposiciones.','Marque el centro de ese extremo solo si es identificable.'],avoid:'Arco anterior del atlas, centro del cuerpo de C2.',check:'No trasladar desde la lateral ni centrar por simetría.',source:'Convención ORION provisional; reproducibilidad PA pendiente.'}};
