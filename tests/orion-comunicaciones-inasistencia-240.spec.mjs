@@ -4,7 +4,7 @@ test('clasificación operativa exacta sin alterar SAP',async({page})=>{
  await page.goto('/apps/orion-health/modules/comunicaciones/source.html',{waitUntil:'domcontentloaded'});
  const actual=await page.evaluate(()=>{
   const fn=window.ORION_APPOINTMENT_STATUS.isPossibleNoShow;
-  const row={estado:'Citado',compDate:new Date(2026,10,30,9,0),horaFmt:'09:00'};
+  const row={estado:'Citado',compDate:new Date(2026,10,30,9,0),horaFmt:'09:00',horaConfirmada:true};
   return {before:fn(row,new Date(2026,10,30,12,59,59)),
    limit:fn(row,new Date(2026,10,30,13,0)),
    attended:fn({...row,estado:'Atendido'},new Date(2026,10,30,15,0)),
