@@ -63,7 +63,7 @@ function poblarEstadosUnicos(){
   const sel = $('#showFilter');
   const current = sel.value;
   const valores = Array.from(new Set(DATA.map(r => (r.estado||'').toString().trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'es'));
-  sel.innerHTML = `<option value="__todos__">Todos los estados</option>` + valores.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  sel.innerHTML = `<option value="__todos__">Todos los estados</option><option value="__posible_inasistencia__">Posible inasistencia (Citado + 4 h)</option>` + valores.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
   if([...sel.options].some(o=>o.value===current)){ sel.value = current; }
 }
 
