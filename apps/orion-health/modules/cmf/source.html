@@ -269,7 +269,7 @@ body, input, select, textarea, button{ font-family: var(--orion-font) !important
 .page hr{ border-color: #d6deea !important; }
 
 </style>
-<script src="../../assets/shared/cmf-clinical-v145.js?v=1.4.5-rx3"></script><link rel="stylesheet" href="../../assets/shared/cmf-workflow-v145.css?v=1.4.5"></head>
+<script src="../../assets/shared/cmf-clinical-v145.js?v=1.4.5-rx4-amoxi"></script><link rel="stylesheet" href="../../assets/shared/cmf-workflow-v145.css?v=1.4.5"></head>
 
 
 <body>
@@ -1282,6 +1282,12 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
     postAntibioticWrap.hidden=key!=='Post_Qx1';
     prophylaxisNotice.hidden=!['profilaxis_ei_amoxicilina','profilaxis_ei_azitromicina'].includes(key);
     receta.value=window.ORION_CMF_CLINICAL.adultRegimen(key,postSteroid.value,postAntibiotic.value);
+    if(key==='Post_Qx1' && postAntibiotic.value==='amoxicilina500_7d' && !receta.value.includes('AMOXICILINA 500 mg')){
+      // No afirmar que se incorporó una medicación si el generador está desactualizado.
+      postAntibiotic.value='ninguno';
+      window.alert('No se incorporó la amoxicilina en la receta. Actualiza ORION y vuelve a seleccionarla antes de emitir el documento.');
+      receta.value=window.ORION_CMF_CLINICAL.adultRegimen(key,postSteroid.value,'ninguno');
+    }
     receta.dispatchEvent(new Event('input',{bubbles:true}));
     render();
   }
