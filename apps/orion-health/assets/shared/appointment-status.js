@@ -22,7 +22,7 @@
     if(normalize(row.estado)!=='citado')return false;
     // Nunca usar medianoche inferida si SAP no entregó hora válida.
     const time=String(row.horaFmt??'').trim();
-    const match=time.match(/^(\\d{1,2}):(\\d{2})$/);
+    const match=time.match(/^(\d{1,2}):(\d{2})$/);
     if(!match || Number(match[1])>23 || Number(match[2])>59)return false;
     const value=row.compDate;
     const date=value instanceof Date?value:new Date(value??NaN);
