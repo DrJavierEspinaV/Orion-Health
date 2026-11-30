@@ -20,6 +20,7 @@
   const NO_SHOW_MARGIN_MINUTES=240;
   function isPossibleNoShow(row={},now=Date.now()){
     if(normalize(row.estado)!=='citado')return false;
+    if(row.horaConfirmada!==true)return false;
     // Nunca usar medianoche inferida si SAP no entregó hora válida.
     const time=String(row.horaFmt??'').trim();
     const match=time.match(/^(\d{1,2}):(\d{2})$/);
