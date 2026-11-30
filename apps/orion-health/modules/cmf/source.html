@@ -269,7 +269,7 @@ body, input, select, textarea, button{ font-family: var(--orion-font) !important
 .page hr{ border-color: #d6deea !important; }
 
 </style>
-<script src="../../assets/shared/cmf-clinical-v145.js?v=1.4.5-rx3"></script><link rel="stylesheet" href="../../assets/shared/cmf-workflow-v145.css?v=1.4.5"></head>
+<script src="../../assets/shared/cmf-clinical-v145.js?v=1.4.5-rx5-atb"></script><link rel="stylesheet" href="../../assets/shared/cmf-workflow-v145.css?v=1.4.5"></head>
 
 
 <body>
@@ -395,9 +395,17 @@ Este certificado se emite a solicitud del/la interesad@ para fines de reposo o j
             <label for="orionPostAntibiotic" class="text-xs font-bold text-slate-700">Antibiótico postquirúrgico — requiere indicación individual</label>
             <select id="orionPostAntibiotic" class="mt-1 w-full rounded-lg border p-2">
               <option value="ninguno">Sin antibiótico rutinario</option>
-              <option value="amoxicilina500_7d">Amoxicilina 500 mg cada 8 horas durante 7 días — confirmar</option>
+              <optgroup label="Penicilinas — verificar alergias">
+                <option value="amoxicilina500_7d">Amoxicilina 500 mg c/8 h × 7 días</option>
+                <option value="amoxicilina1000_7d">Amoxicilina 1 g c/12 h × 7 días</option>
+                <option value="amoxiclav875_7d">Amoxicilina 875 mg + clavulánico 125 mg c/12 h × 7 días</option>
+              </optgroup>
+              <optgroup label="Alergia a penicilinas — caracterizar tipo">
+                <option value="azitromicina5d">Azitromicina 500 mg día 1, luego 250 mg/día × 4 días (alergia inmediata)</option>
+                <option value="cefalexina500_5d">Cefalexina 500 mg c/6 h × 5 días (solo alergia NO inmediata y no grave)</option>
+              </optgroup>
             </select>
-            <p class="mt-2 text-xs text-slate-600">La pauta está lista para seleccionar cuando exista indicación. Antes de agregarla a la receta, confirmar alergias a penicilinas, riesgo de infección, función renal y duración apropiada. No se añade automáticamente en cirugías sin indicación.</p>
+            <p class="mt-2 text-xs text-slate-600">Selecciona una sola pauta cuando exista indicación. Verifica alergias y su tipo, función renal, interacciones y duración. En alergia inmediata a penicilinas NO seleccionar amoxicilina, amoxicilina/clavulánico ni cefalexina. Ningún antibiótico se agrega automáticamente.</p>
           </div>
           <p id="orionProphylaxisNotice" class="mt-2 p-3 rounded-lg border border-amber-300 bg-amber-50 text-xs text-amber-950" role="note" hidden>Profilaxis de endocarditis: exclusiva de pacientes cardíacos de alto riesgo y procedimientos indicados. Dosis única 30–60 min antes. Verificar alergias e interacciones; no corresponde en extracciones de rutina.</p>
         </div>
@@ -1282,6 +1290,15 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
     postAntibioticWrap.hidden=key!=='Post_Qx1';
     prophylaxisNotice.hidden=!['profilaxis_ei_amoxicilina','profilaxis_ei_azitromicina'].includes(key);
     receta.value=window.ORION_CMF_CLINICAL.adultRegimen(key,postSteroid.value,postAntibiotic.value);
+    if(key==='Post_Qx1' && postAntibiotic.value!=='ninguno'){
+      const expected=window.ORION_CMF_CLINICAL.postQxAntibiotics?.[postAntibiotic.value];
+      if(!expected || !receta.value.includes(expected)){
+        // Fallo seguro: no conservar selección de medicación no impresa por caché desactualizada.
+        postAntibiotic.value='ninguno';
+        window.alert('El antibiótico seleccionado no aparece en la receta. Actualiza ORION y vuelve a seleccionarlo antes de emitir.');
+        receta.value=window.ORION_CMF_CLINICAL.adultRegimen(key,postSteroid.value,'ninguno');
+      }
+    }
     receta.dispatchEvent(new Event('input',{bubbles:true}));
     render();
   }
@@ -1300,12 +1317,23 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
     previousPostSteroid=requested;
     if(tplAdulto.value==='Post_Qx1')adultChoice();
   });
+  let previousPostAntibiotic=postAntibiotic?.value||'ninguno';
   postAntibiotic?.addEventListener('change',()=>{
     if(tplAdulto.value!=='Post_Qx1')return;
-    if(postAntibiotic.value==='amoxicilina500_7d'){
-      const approved=window.confirm('Amoxicilina 500 mg cada 8 horas durante 7 días. Esta pauta no es antibiótico postoperatorio de rutina. ¿Confirma que existe indicación clínica individual, que verificó alergia a penicilinas y función renal, y que la duración está justificada?');
-      if(!approved){postAntibiotic.value='ninguno';return;}
+    const requested=postAntibiotic.value;
+    if(requested!=='ninguno'){
+      const label=postAntibiotic.selectedOptions[0]?.textContent?.trim()||requested;
+      const isCeph=requested==='cefalexina500_5d';
+      const isAzithro=requested==='azitromicina5d';
+      const warning=isCeph
+        ? 'Solo para alergia NO inmediata y NO grave a penicilinas. Contraindicar ante anafilaxia, angioedema, urticaria inmediata o reacción grave.'
+        : isAzithro
+          ? 'Alternativa para alergia inmediata a penicilinas. Comprobar prolongación QT, arritmias e interacciones.'
+          : 'No utilizar en alergia a penicilinas/betalactámicos. Evaluar función renal, interacciones y duración.';
+      const approved=window.confirm('ANTIBIÓTICO INDIVIDUAL: '+label+'\n\n'+warning+'\n\nNo indicar antibióticos de forma rutinaria tras cirugía oral. ¿Confirma indicación clínica, antecedentes, pauta y consentimiento profesional para añadir UNA sola alternativa?');
+      if(!approved){postAntibiotic.value=previousPostAntibiotic;return;}
     }
+    previousPostAntibiotic=requested;
     adultChoice();
   });
   tplPedia?.addEventListener('change',()=>{
