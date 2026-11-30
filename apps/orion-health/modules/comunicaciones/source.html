@@ -1163,14 +1163,15 @@ function parseMaybeDate(v){
   if(typeof v === 'number') return excelSerialToDate(v);
   if(v instanceof Date) return v;
   const s = String(v).trim();
-  const iso = Date.parse(s);
-  if(!isNaN(iso)) return new Date(iso);
   const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?$/);
   if(m){
     const d = parseInt(m[1],10), M=parseInt(m[2],10)-1, y=parseInt(m[3].length===2?('20'+m[3]):m[3],10);
     const hh=parseInt(m[4]||'0',10), mm=parseInt(m[5]||'0',10);
     return new Date(y,M,d,hh,mm,0);
   }
+  // SAP entrega fechas DD/MM/AAAA; ISO se procesa después.
+  const iso = Date.parse(s);
+  if(!isNaN(iso)) return new Date(iso);
   return null;
 }
 function formatDate(d){ const pad=n=>String(n).padStart(2,'0'); return `${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}`; }
