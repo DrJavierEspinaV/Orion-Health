@@ -229,20 +229,38 @@ No agregar otro antibiótico sin reevaluación. Disfagia, disnea o extensión ce
     }).join('\n\n');
     return {doses,text:`PESO: ${fmt(kg)} kg · EDAD: ${fmt(age)} años\n\n${text}\n\nAgitar el frasco; medir con jeringa oral. Confirmar presentación, alergias y medicación concomitante.${key==='pedia_postqx'?' No añadir dosis intermedias ni alternar por cuenta propia.':''}`};
   }
+  // Pautas individuales para ADULTOS: no se insertan sin selección y confirmación.
   const postQxAntibiotics=Object.freeze({
     ninguno:'',
-    amoxicilina500_7d:`AMOXICILINA 500 mg — únicamente si existe indicación clínica confirmada
+    amoxicilina500_7d:`AMOXICILINA 500 mg
 1 cápsula (500 mg) por vía oral cada 8 horas durante 7 días.
-Antes de prescribir: confirmar indicación infecciosa o riesgo quirúrgico individual documentado, antecedentes de alergia a penicilinas/betalactámicos, función renal, interacciones y medicación concomitante. Reevaluar la necesidad y duración según evolución.
-No constituye indicación antibiótica de rutina para toda cirugía oral.`
+Uso solamente con indicación clínica individual; descartar alergia a penicilinas, evaluar función renal e interacciones. Reevaluar a las 48–72 horas.`,
+    amoxicilina1000_7d:`AMOXICILINA 1 g
+1 comprimido (1.000 mg) por vía oral cada 12 horas durante 7 días.
+Uso solamente con indicación clínica individual; descartar alergia a penicilinas, evaluar función renal e interacciones. Reevaluar a las 48–72 horas.`,
+    amoxiclav875_7d:`AMOXICILINA 875 mg / ÁCIDO CLAVULÁNICO 125 mg
+1 comprimido por vía oral cada 12 horas durante 7 días, al inicio de las comidas.
+Reservar para indicación clínica individual que justifique mayor espectro. Comprobar alergia a betalactámicos, función renal y antecedentes de lesión hepática por amoxicilina/clavulánico. Reevaluar a las 48–72 horas.`,
+    azitromicina5d:`AZITROMICINA
+Día 1: 500 mg por vía oral en una dosis.
+Días 2 a 5: 250 mg por vía oral cada 24 horas.
+Alternativa en alergia inmediata a penicilinas cuando el antibiótico esté indicado. Verificar riesgo de QT prolongado, arritmias, interacciones y resistencia local. Reevaluar clínicamente.`,
+    cefalexina500_5d:`CEFALEXINA 500 mg
+1 cápsula (500 mg) por vía oral cada 6 horas durante 5 días.
+Solo considerar en antecedente de alergia a penicilina NO inmediata y NO grave, previa caracterización clínica. Evitar si hubo anafilaxia, angioedema, urticaria inmediata o reacción cutánea grave a betalactámicos. Reevaluar a las 48–72 horas.`
   });
   function adultRegimen(key,steroid='dexametasona',antibiotic='ninguno'){
     const base=adult[key]||'';
     if(key!=='Post_Qx1')return base;
     const alternative=Object.hasOwn(postSteroids,steroid)?postSteroids[steroid]:postSteroids.dexametasona;
     let result=base.replace(postSteroids.dexametasona,alternative);
-    if(antibiotic==='amoxicilina500_7d'){
-      result=result.replace(/\n\nControl:/, '\n\n'+postQxAntibiotics.amoxicilina500_7d+'\n\nControl:');
+    const antibioticText=Object.hasOwn(postQxAntibiotics,antibiotic)?postQxAntibiotics[antibiotic]:'';
+    if(antibioticText){
+      // No depender de la presencia exacta del marcador Control para no perder una pauta seleccionada.
+      const at=result.lastIndexOf('\n\nControl:');
+      result=at>=0
+        ? result.slice(0,at)+'\n\n'+antibioticText+result.slice(at)
+        : result.trim()+'\n\n'+antibioticText;
     }
     return result.replace(/\n{3,}/g,'\n\n').trim();
   }
