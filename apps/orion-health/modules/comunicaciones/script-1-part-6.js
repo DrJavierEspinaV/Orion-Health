@@ -5,6 +5,8 @@ function render(){
   const dfFrom = parseDateInput(document.getElementById('fFechaFrom')?.value || '');
   const dfTo   = parseDateInput(document.getElementById('fFechaTo')?.value   || '');
 
+  const nowForOperationalStatus = Date.now(); // reloj único por renderizado
+  const isPresumedAbsent = r=>window.ORION_APPOINTMENT_STATUS.isPossibleNoShow(r,nowForOperationalStatus);
   const sorted = [...DATA].sort((a,b)=>{
     const adObj = a.compDate instanceof Date ? a.compDate : parseMaybeDate(a.compDate);
     const bdObj = b.compDate instanceof Date ? b.compDate : parseMaybeDate(b.compDate);
@@ -19,7 +21,7 @@ function render(){
 
   const filtered = sorted.filter(r=>{
     const matchQ = !q || (String(r.paciente).toLowerCase().includes(q) || String(r.rut).toLowerCase().includes(q));
-    const matchEstado = selEstado === '__todos__' ? true : (String(r.estado||'').trim() === selEstado);
+    const matchEstado = selEstado === '__todos__' ? true : (selEstado === '__posible_inasistencia__' ? isPresumedAbsent(r) : (String(r.estado||'').trim() === selEstado));
 
     let matchFecha = true;
     if(dfFrom || dfTo){
@@ -114,7 +116,7 @@ function render(){
       <div>${r.rut ? escapeHtml(r.rut) : '—'}</div>
       <div>${escapeHtml(r.fechaFmt||'—')}</div>
       <div>${escapeHtml(r.horaFmt||'—')}</div>
-      <div>${statusPill(r.estado)}</div>
+      <div>${statusPill(r.estado)}${isPresumedAbsent(r) ? '<div class="orion-no-show-hint" title="Estado SAP conservado: Citado. Clasificación operativa tras 4 horas de la cita; confirmar con SAP antes de contactar.">Posible inasistencia · +4 h</div>' : ''}</div>
       <div>${escapeHtml(r.motivo||'SIN REGISTRO')}</div>
     `;
     const btn = row.querySelector('a.btn.whatsapp');
