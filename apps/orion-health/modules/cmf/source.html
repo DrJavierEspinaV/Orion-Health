@@ -292,7 +292,10 @@ body, input, select, textarea, button{ font-family: var(--orion-font) !important
 <main class="max-w-6xl mx-auto px-4 pb-24">
   <!-- (1) Datos del Paciente — UI · mismo formulario clínico -->
   <section class="card p-6 mb-6 no-print" id="cmfPatientCard">
-    <h2 class="font-bold mb-4">1) Datos del Paciente</h2>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <h2 class="font-bold">1) Datos del Paciente</h2>
+      <button type="button" id="cmfClearForm" class="no-print text-xs font-bold rounded-lg border px-3 py-2" style="border-color:#adc4d4;color:#1f3f5b;background:#fff" title="Borra campos, receta y selecciones de este formulario. No elimina documentos emitidos ni el paciente activo del Portal.">↺ Limpiar formulario</button>
+    </div>
     <div class="grid md:grid-cols-5 gap-4">
       <div class="md:col-span-2">
         <label class="text-sm text-slate-600">Nombre</label>
@@ -1425,6 +1428,34 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
     ids.map(id=>document.getElementById(id)).filter(Boolean).forEach(p=>p.classList.remove('force-break'));
   });
 
+
+  /* ========= Inicio de nueva atención: limpieza SOLO de este formulario ========= */
+  $('cmfClearForm')?.addEventListener('click',()=>{
+    const ids=['p_nombre','p_rut','p_edad','p_peso','p_dx','p_dx2','receta','indicaciones','certificadoTextoTipo'];
+    const hasContent=ids.some(id=>String($(id)?.value||'').trim()) ||
+      [tplAdulto,tplPedia,selInd,$('selAnalgesico'),$('selATB'),$('selCorti')].some(el=>!!el?.value);
+    if(hasContent && !window.confirm('¿Limpiar los datos del paciente, diagnóstico, receta, indicaciones y selecciones de este formulario? Esta acción no se puede deshacer. No elimina documentos emitidos ni modifica el paciente activo de otros módulos.'))return;
+    for(const id of ids){const el=$(id);if(el)el.value='';}
+    // Reposo y fecha son metadatos para la siguiente emisión; mantener la fecha actual.
+    const reposo=$('reposoDias');if(reposo)reposo.value='0';
+    const fecha=$('fechaCertificado');
+    if(fecha){const today=new Date(),pad=n=>String(n).padStart(2,'0');fecha.value=[today.getFullYear(),pad(today.getMonth()+1),pad(today.getDate())].join('-');}
+    for(const id of ['tplAdulto','tplPedia','selAnalgesico','selATB','selCorti','selInd']){const el=$(id);if(el)el.selectedIndex=0;}
+    for(const id of ['orionPostSteroid','orionPostAntibiotic']){const el=$(id);if(el)el.value=id==='orionPostSteroid'?'dexametasona':'ninguno';}
+    previousPostSteroid='dexametasona';
+    previousPostAntibiotic='ninguno';
+    activePediatric=false;pediatricError='';
+    const pedi=$('pediaSettings');if(pedi)pedi.hidden=true;
+    const pStatus=$('pediaStatus');if(pStatus){pStatus.textContent='';pStatus.dataset.error='false';}
+    for(const id of ['orionPostSteroidWrap','orionPostAntibioticWrap','orionProphylaxisNotice']){const el=$(id);if(el)el.hidden=true;}
+    for(const id of ['pediaApap','pediaIbu','pediaAmoxi']){const el=$(id);if(el)el.selectedIndex=0;}
+    modoPlant.checked=true;modoComp.checked=false;syncModo();
+    // Eliminar solo la copia local de ficha usada por esta receta, sin cambiar el paciente activo del Portal.
+    try{sessionStorage.removeItem('orion_documento_paciente_activo_v1');localStorage.removeItem('orion_documento_paciente_activo_v1');}catch(_){}
+    for(const el of [p_nombre,p_rut,p_edad,p_peso,p_dx,p_dx2,receta,indicaciones])el.dispatchEvent(new Event('input',{bubbles:true}));
+    render();
+    p_nombre.focus();
+  });
 
   /* ========= Render principal ========= */
   function render(){
