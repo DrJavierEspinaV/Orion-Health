@@ -1450,8 +1450,7 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
     for(const id of ['orionPostSteroidWrap','orionPostAntibioticWrap','orionProphylaxisNotice']){const el=$(id);if(el)el.hidden=true;}
     for(const id of ['pediaApap','pediaIbu','pediaAmoxi']){const el=$(id);if(el)el.selectedIndex=0;}
     modoPlant.checked=true;modoComp.checked=false;syncModo();
-    // Eliminar solo la copia local de ficha usada por esta receta, sin cambiar el paciente activo del Portal.
-    try{sessionStorage.removeItem('orion_documento_paciente_activo_v1');localStorage.removeItem('orion_documento_paciente_activo_v1');}catch(_){}
+    // No modificar el almacenamiento ni el paciente activo global del Portal.
     for(const el of [p_nombre,p_rut,p_edad,p_peso,p_dx,p_dx2,receta,indicaciones])el.dispatchEvent(new Event('input',{bubbles:true}));
     render();
     p_nombre.focus();
