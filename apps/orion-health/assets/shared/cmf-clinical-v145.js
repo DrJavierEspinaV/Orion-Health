@@ -189,6 +189,46 @@ No agregar otro antibiótico sin reevaluación. Disfagia, disnea o extensión ce
 • No indicar profilaxis sistemática a todos los pacientes ni agregar antibióticos postoperatorios sin una infección u otra indicación independiente.
 • Clindamicina ya no se recomienda para profilaxis dental de endocarditis según AHA. Controlar antecedentes de reacción grave a betalactámicos y posibles interacciones.
 • Si el horario de la dosis se omitió, el paciente presentó reacción o la indicación es dudosa: consultar al equipo tratante antes de continuar.`,
+    ind_biopsia_cutanea: `CUIDADOS DESPUÉS DE BIOPSIA CUTÁNEA — CABEZA Y CUELLO
+• Mantener el apósito inicial limpio y seco durante las primeras 24 horas, salvo indicación distinta del cirujano. Si se moja o ensucia, reemplazarlo siguiendo las instrucciones recibidas.
+• Desde las 24 horas, limpiar suavemente con agua y jabón neutro, secar sin frotar y cubrir con apósito limpio cuando corresponda; considerar una fina capa de vaselina simple si fue indicada.
+• No retirar costras, puntos ni tiras adhesivas. Evitar maquillaje, roce de mascarillas/cascos y manipulación de la herida.
+• Si sangra, presionar con gasa limpia de forma continua durante 15–20 minutos sin levantarla a cada momento. Si no cede, solicitar evaluación.
+• Evitar ejercicio intenso, esfuerzos y traumatismos en la zona durante las primeras 48 horas; evitar piscina, mar o inmersión hasta cicatrización.
+• Analgesia exclusivamente según la receta. No usar antibióticos orales ni tópicos por cuenta propia; una biopsia limpia no requiere antibioterapia rutinaria.
+• Coordinar control de herida y resultado histopatológico según fecha indicada por el equipo. Si hay suturas, retiro según región, tensión y criterio clínico.
+
+⚠️ CONSULTAR PRECOZMENTE
+• Enrojecimiento que progresa, dolor creciente, calor local, secreción purulenta, mal olor o fiebre.
+• Sangrado persistente pese a compresión, apertura de herida o pérdida de puntos.
+• En lesiones próximas al ojo, alteraciones visuales, dolor ocular o edema importante: evaluación urgente.`,
+    ind_cirugia_cutanea_cabeza_cuello: `CUIDADOS POSTOPERATORIOS — CIRUGÍA CUTÁNEA DE CABEZA Y CUELLO
+• Proteger sutura y vendaje; mantener el apósito inicial limpio y seco 24–48 horas según la técnica y la indicación recibida.
+• Tras retirar el apósito cuando corresponda, higiene delicada con agua y jabón neutro; secar con toques, sin fricción. No aplicar alcohol, agua oxigenada ni productos irritantes.
+• No tirar de la piel, masajear la incisión ni cortar los puntos. Evitar afeitar directamente la herida, uso de cosméticos encima y presión prolongada (casco, lentes o mascarilla) sobre la zona.
+• Mantener la cabeza algo elevada las primeras 24–48 horas si existe edema; aplicar frío protegido alrededor de la zona solo cuando el cirujano lo autorice.
+• Evitar deporte, esfuerzos, inclinaciones prolongadas y maniobras que tensionen la sutura durante 48–72 horas o por el plazo indicado. Evitar inmersión hasta cierre adecuado.
+• Usar medicamentos solo si fueron prescritos. No agregar antibiótico profiláctico de rutina en cirugía cutánea limpia.
+• Control para evaluar cicatrización y retiro de suturas según localización y tensión (en cara, frecuentemente 5–7 días; cuero cabelludo/cuello puede requerir más tiempo). Confirmar fecha en consulta.
+• Tras el cierre completo, proteger la cicatriz del sol y seguir instrucciones de fotoprotección y cuidado cicatricial.
+
+⚠️ CONSULTAR / URGENCIA
+• Sangrado que no cede tras 15–20 minutos de compresión continua, aumento brusco del volumen (hematoma), apertura de suturas.
+• Eritema que progresa, secreción purulenta, dolor que aumenta, mal olor o fiebre.
+• Edema cervical con dificultad para respirar o tragar, cambios visuales en cirugía periocular: urgencias.`,
+    ind_colgajo_injerto_cutaneo: `CUIDADOS — COLGAJO LOCAL O INJERTO CUTÁNEO DE CABEZA Y CUELLO
+• Mantener inmóvil, limpio y seco el vendaje o apósito de fijación. NO retirarlo ni cambiarlo por cuenta propia si el cirujano indicó mantenerlo hasta control.
+• No comprimir, masajear, rascar ni dormir apoyado sobre el colgajo/injerto. Evitar movimientos que traccionen el pedículo, la sutura o el sitio donante.
+• Mantener la posición indicada y limitar actividad física hasta evaluación del equipo. No fumar ni usar nicotina; puede comprometer la perfusión y cicatrización.
+• Si hay apósito compresivo o bolus de injerto, no levantarlo para inspeccionar; controlar según la fecha programada por el cirujano.
+• Cuidar por separado el sitio donante según sus indicaciones. No sumergir las heridas; evitar fricción o cosméticos.
+• Medicación exclusivamente según receta; antibióticos solo si existe indicación individual documentada.
+• Cumplir control precoz del colgajo/injerto según planificación operatoria; el tiempo de retiro de suturas y apósitos depende de la técnica y evolución.
+
+⚠️ CONTROL URGENTE
+• Cambio de coloración importante (palidez persistente, tono violáceo/negro), frío local marcado, dolor intenso nuevo, sangrado activo o aumento rápido de volumen.
+• Secreción purulenta, fiebre, dehiscencia, mal olor o desprendimiento del injerto.
+• Edema cervical con dificultad respiratoria/deglutoria o compromiso ocular: urgencias.`,
     ind_pedia: `CUIDADOS POSTOPERATORIOS PEDIÁTRICOS
 • Un adulto debe supervisar los medicamentos y anotar hora y cantidad; medir con jeringa oral, nunca con cuchara doméstica.
 • Confirmar en el frasco la concentración indicada en la receta; no intercambiar presentaciones manteniendo los mismos ml.
