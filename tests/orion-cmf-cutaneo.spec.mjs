@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('CMF: antibióticos de piel requieren confirmación y quedan en receta',async({page})=>{
   await page.goto('/apps/orion-health/modules/cmf/source.html',{waitUntil:'domcontentloaded'});
   await page.locator('#modoComp').check();
-  await expect(page.locator('#selATB optgroup[data-orion-skin-atb="true"] option')).toHaveCount(4);
+  await expect(page.locator('#selATB optgroup[data-orion-skin-atb="true"] option')).toHaveCount(5);
   const atb=page.locator('#selATB');
   await atb.selectOption({label:'Cefalexina 500 mg c/6 h — celulitis no purulenta'});
   page.once('dialog',dialog=>dialog.dismiss());
