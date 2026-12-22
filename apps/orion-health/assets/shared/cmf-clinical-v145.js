@@ -135,7 +135,7 @@ IBUPROFENO 400 mg
 1 comprimido por vía oral cada 8 horas con alimentos por 48 horas; luego reevaluar. Máximo: 1.200 mg/día. No combinar con otro AINE; revisar contraindicaciones.
 
 Priorizar irrigación/aseo profesional y tratamiento de la causa. No se agrega antibiótico de rutina.
-Control en 48–72 horas; antes si empeora. Añadir las indicaciones de pericoronaritis.`,
+Control en 48–72 horas; antes si empeora.`,
     pericoronaritis_atb: `PERICORONARITIS — ANTIBIÓTICO SOLO CON INDICACIÓN CLÍNICA
 AMOXICILINA 500 mg
 1 cápsula por vía oral cada 8 horas por 3 días. Reevaluar a las 48–72 horas para decidir suspensión, ajuste o continuación.
