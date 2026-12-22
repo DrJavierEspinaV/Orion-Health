@@ -269,7 +269,7 @@ body, input, select, textarea, button{ font-family: var(--orion-font) !important
 .page hr{ border-color: #d6deea !important; }
 
 </style>
-<script src="../../assets/shared/cmf-clinical-v145.js?v=1.4.5-rx6-pericoronaritis"></script><link rel="stylesheet" href="../../assets/shared/cmf-workflow-v145.css?v=1.4.5"></head>
+<script src="../../assets/shared/cmf-clinical-v145.js?v=1.4.5-rx7-cutaneo"></script><link rel="stylesheet" href="../../assets/shared/cmf-workflow-v145.css?v=1.4.5"></head>
 
 
 <body>
@@ -496,6 +496,12 @@ Este certificado se emite a solicitud del/la interesad@ para fines de reposo o j
               <option value="METRONIDAZOL 500 mg
 1 Comprimido cada 8 hr por 7 días">Metronidazol 500 mg c/8 hr</option>
             </optgroup>
+            <optgroup label="Piel y tejidos blandos — adultos" data-orion-skin-atb="true">
+              <option value="CEFALEXINA 500 mg — infección cutánea no purulenta seleccionada&#10;1 cápsula por vía oral cada 6 horas durante 5 días; reevaluar en 48–72 horas. Ajustar a evolución y función renal.&#10;Usar solo con indicación clínica. Confirmar alergias a betalactámicos; evitar ante reacción inmediata grave o reacción cutánea grave.">Cefalexina 500 mg c/6 h — celulitis no purulenta</option>
+              <option value="CLOXACILINA 500 mg — infección cutánea por MSSA/estreptococos&#10;1 cápsula por vía oral cada 6 horas durante 5 días; reevaluar en 48–72 horas.&#10;Solo si está indicada, disponible y no existe alergia a penicilinas. Revisar función hepática e interacciones.">Cloxacilina 500 mg c/6 h — piel MSSA</option>
+              <option value="DOXICICLINA 100 mg — infección purulenta con sospecha de SARM comunitario&#10;1 comprimido por vía oral cada 12 horas durante 5 días; ajustar a cultivo y evolución.&#10;No sustituye drenaje de absceso. Cobertura estreptocócica puede ser insuficiente. Revisar embarazo, lactancia, edad, fotosensibilidad e interacciones. Tomar con agua, sin acostarse inmediatamente.">Doxiciclina 100 mg c/12 h — purulenta / sospecha SARM</option>
+              <option value="MUPIROCINA 2% UNGÜENTO — impétigo localizado, si está indicado&#10;Aplicar capa fina sobre lesiones superficiales dos veces al día durante 5 días, según evaluación clínica.&#10;No utilizar sistemáticamente sobre incisiones quirúrgicas limpias ni sustituye manejo de infección profunda.">Mupirocina 2% tópica — impétigo localizado</option>
+            </optgroup>
             <optgroup label="Parenterales (referencia)">
               <option value="AMPICILINA/SULBACTAM IV
 1,5–3 g c/6–8 h">Ampicilina/Sulbactam IV</option>
@@ -605,6 +611,11 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
           <option value="ind_mt">Microtornillos de Ortodoncia</option>
           <option value="ind_fren">Frenectomía Lingual/Maxilar</option>
           <option value="ind_biop">Biopsia</option>
+          <optgroup label="Cirugía cutánea de cabeza y cuello">
+            <option value="ind_biopsia_cutanea">Biopsia cutánea — cuidados de herida</option>
+            <option value="ind_cirugia_cutanea_cabeza_cuello">Exéresis y sutura cutánea — cabeza y cuello</option>
+            <option value="ind_colgajo_injerto_cutaneo">Colgajo local / injerto cutáneo — cuidados especiales</option>
+          </optgroup>
           <option value="ind_seno">Elevación de Seno Maxilar + Injerto</option>
         </select>
 
@@ -1185,6 +1196,15 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
   INDICACIONES.ind_tm += window.ORION_CMF_CLINICAL.alveolitis;
 
   /* ========= PREQUIRÚRGICAS (base) ========= */
+  const PRE_CUTANEO = `PREOPERATORIO — BIOPSIA / CIRUGÍA CUTÁNEA DE CABEZA Y CUELLO
+• Informar alergias, medicamentos y antecedentes de sangrado, cicatrización patológica, inmunosupresión o infecciones recientes.
+• Informar uso de anticoagulantes y antiagregantes; no suspenderlos por cuenta propia. El equipo tratante evaluará el manejo perioperatorio.
+• Acudir con piel limpia, sin maquillaje ni productos cosméticos sobre el sitio quirúrgico; evitar depilación o rasurado agresivo de la zona.
+• Confirmar ubicación de la lesión y procedimiento, fotografías/documentación si corresponde, consentimiento y destino de la muestra para anatomía patológica.
+• Si se utiliza únicamente anestesia local, habitualmente no se requiere ayuno; seguir indicaciones específicas si habrá sedación o anestesia general.
+• Organizar acompañante si se indica sedación, cirugía extensa o compromiso funcional.
+• No iniciar antibióticos preventivos por cuenta propia. Confirmar control posoperatorio y cuidado del vendaje.`;
+  const isCutaneousProcedure=()=>['ind_biopsia_cutanea','ind_cirugia_cutanea_cabeza_cuello','ind_colgajo_injerto_cutaneo'].includes(document.getElementById('selInd')?.value);
   const PRE_BASE = `✅ Prequirúrgicas
 • No es necesario Ayuno (salvo indicación específica/sedación).
 • Desayuno/Almuerzo liviano el mismo día.
@@ -1207,7 +1227,7 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
       if(nonsurgical()){insertPost();return;}
       if(!indicaciones) return;
       const current = (indicaciones.value || '').trim();
-      const add = PRE_BASE.trim();
+      const add = (isCutaneousProcedure()?PRE_CUTANEO:PRE_BASE).trim();
       indicaciones.value = current ? `${current}\n\n${add}` : add;
       safeRender();
     }
@@ -1224,7 +1244,7 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
       if(!selInd || !indicaciones) return;
       const key = selInd.value; if(!key) return;
       const post = (INDICACIONES[key] || '').trim();
-      indicaciones.value = `${PRE_BASE.trim()}\n\n${post}`.trim();
+      indicaciones.value = `${(isCutaneousProcedure()?PRE_CUTANEO:PRE_BASE).trim()}\n\n${post}`.trim();
       safeRender();
     }
 
@@ -1355,7 +1375,16 @@ Ya tiene Cita el día _______________ a las __________ Hrs.">
     s.selectedIndex = 0; render();
   }
   $('addAnalgesico')?.addEventListener('click', ()=> addFrom('selAnalgesico'));
-  $('addATB')?.addEventListener('click', ()=> addFrom('selATB'));
+  $('addATB')?.addEventListener('click', ()=>{
+    const selected=$('selATB');
+    if(!selected?.value)return;
+    const item=selected.selectedOptions?.[0];
+    if(item?.closest('optgroup')?.dataset.orionSkinAtb==='true'){
+      const permitted=window.confirm('ANTIBIÓTICO PARA PIEL / TEJIDOS BLANDOS\n\n'+item.textContent.trim()+'\n\nConfirmar diagnóstico infeccioso y necesidad de antibiótico, alergias, embarazo, función renal/hepática, interacciones y resistencias locales. En abscesos, priorizar drenaje cuando corresponda. No es profilaxis de rutina para biopsia o cirugía cutánea limpia.\n\n¿Agregar esta pauta a la receta tras evaluación individual?');
+      if(!permitted)return;
+    }
+    addFrom('selATB');
+  });
   $('addCorti')?.addEventListener('click', ()=> addFrom('selCorti'));
 
   /* ========= Layout helpers ========= */
