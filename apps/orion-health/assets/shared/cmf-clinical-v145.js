@@ -4,18 +4,18 @@
   // Opción explícita: nunca sumar dos corticoides al mismo esquema.
   // Dosis únicas perioperatorias, individualizar según antecedentes y el momento de cirugía.
   const postSteroids=Object.freeze({
-    dexametasona: `DEXAMETASONA 8 mg — dosis única PREQUIRÚRGICA
-Administrar 8 mg por vía oral en dosis ÚNICA, habitualmente 60–90 minutos antes de la cirugía, según evaluación del profesional.
+    dexametasona: `DEXAMETASONA 4 mg — dosis única PREQUIRÚRGICA
+1 comprimido de 4 mg por vía oral en dosis ÚNICA, 1 hora antes de la cirugía, según indicación del profesional.
 No repetir automáticamente. Valorar diabetes, infección activa y otras contraindicaciones.`,
-    dexametasona_ext24: `DEXAMETASONA 8 mg — dosis única PREQUIRÚRGICA
-Administrar 8 mg por vía oral en dosis ÚNICA, habitualmente 60–90 minutos antes de la cirugía, según evaluación del profesional.
+    dexametasona_ext24: `DEXAMETASONA 4 mg — dosis única PREQUIRÚRGICA
+1 comprimido de 4 mg por vía oral en dosis ÚNICA, 1 hora antes de la cirugía, según indicación del profesional.
 
 EXTENSIÓN POSTQUIRÚRGICA INDIVIDUALIZADA — DEXAMETASONA 4 mg
 1 comprimido (4 mg) por vía oral cada 12 horas durante 24 horas (2 dosis adicionales; 8 mg postquirúrgicos).
 Solo si la evolución o el edema previsto justifican prolongación; no es una pauta rutinaria ni se indica automáticamente.
 Confirmar momento de la primera dosis respecto de la dosis prequirúrgica. Revisar glucemia, infección, hipertensión, enfermedad ulcerosa y combinación con ketoprofeno/AINE (mayor riesgo gastrointestinal). No asociar otro corticoide sistémico.`,
-    dexametasona_ext48: `DEXAMETASONA 8 mg — dosis única PREQUIRÚRGICA
-Administrar 8 mg por vía oral en dosis ÚNICA, habitualmente 60–90 minutos antes de la cirugía, según evaluación del profesional.
+    dexametasona_ext48: `DEXAMETASONA 4 mg — dosis única PREQUIRÚRGICA
+1 comprimido de 4 mg por vía oral en dosis ÚNICA, 1 hora antes de la cirugía, según indicación del profesional.
 
 EXTENSIÓN POSTQUIRÚRGICA INDIVIDUALIZADA — DEXAMETASONA 4 mg
 1 comprimido (4 mg) por vía oral cada 12 horas durante 48 horas (4 dosis adicionales; 16 mg postquirúrgicos).
@@ -106,8 +106,8 @@ KETOPROFENO 50 mg
 1 cápsula cada 8 horas; comenzar 24 horas antes.
 No combinar con otro AINE.
 
-DEXAMETASONA 8 mg
-Dosis única 1 hora antes, solo si fue indicada por el clínico.
+DEXAMETASONA 4 mg
+1 comprimido (4 mg) por vía oral, en dosis única, 1 hora antes del procedimiento, solo si fue indicado por el clínico.
 
 Confirmar contraindicaciones antes de usar.`,
     ttm_mialgia: `TTM — DOLOR MUSCULAR / MIALGIA AGUDA
