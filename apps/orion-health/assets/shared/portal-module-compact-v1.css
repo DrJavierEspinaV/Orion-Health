@@ -1,0 +1,77 @@
+/*
+ * ORION Clinical OS · Portal mobile compact V1
+ * Hide the redundant visual patient summary in module mode only.
+ * Keep #syncNombre / #syncRut / #syncEdad / #syncBadge in DOM for all
+ * existing patient synchronization and document workflows.
+ */
+@media screen{
+  body.orion-portal.module-selected .topbar{
+    display:none !important;
+  }
+  body.orion-portal.module-selected .main{
+    padding-top:6px !important;
+  }
+  body.orion-portal.module-selected .stage-head{
+    padding:8px 11px !important;
+    gap:8px !important;
+  }
+  body.orion-portal.module-selected .stage-title{
+    min-width:0;
+  }
+  body.orion-portal.module-selected .stage-title strong{
+    font-size:clamp(13px,1.25vw,16px);
+  }
+  body.orion-portal.module-selected .stage-title #currentAppDesc{
+    font-size:11px;
+    line-height:1.3;
+  }
+}
+@media screen and (max-width:640px){
+  body.orion-portal.module-selected .main{
+    padding:4px 6px 9px !important;
+  }
+  body.orion-portal.module-selected .stage-head{
+    padding:8px !important;
+    border-radius:11px 11px 0 0;
+  }
+  body.orion-portal.module-selected .stage-title{
+    width:100%;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 8px;
+  }
+  body.orion-portal.module-selected .stage-title #currentAppDesc{
+    display:none !important;
+  }
+  body.orion-portal.module-selected .stage-tools{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:5px !important;
+    width:100% !important;
+  }
+  body.orion-portal.module-selected .stage-tools .tool-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0 !important;
+    width:100% !important;
+    min-height:34px;
+    padding:6px 4px !important;
+    font-size:10px !important;
+    line-height:1.18 !important;
+    text-align:center;
+    overflow-wrap:anywhere;
+    white-space:normal !important;
+    border-radius:9px;
+  }
+  body.orion-portal.module-selected .stage-wrap{
+    margin-top:0 !important;
+  }
+}
+@media screen and (max-width:360px){
+  body.orion-portal.module-selected .stage-tools{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
