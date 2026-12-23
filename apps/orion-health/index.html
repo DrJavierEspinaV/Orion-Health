@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./assets/shared/health-os-design-tokens-v2.css?v=2.0">
   <link rel="stylesheet" href="./assets/shared/health-os-ui-components-v2.css?v=2.0">
   <link rel="stylesheet" href="./assets/shared/portal-ux-v2.css?v=2.0">
+  <link rel="stylesheet" href="./assets/shared/portal-illustrated-v3.css?v=3.0.0">
 </head>
 <body class="orion-portal route-selector-mode orion-ux-v2" data-orion-module="portal">
   <div class="shell">
@@ -23,7 +24,7 @@
       <div class="brand">
         <img class="portal-corporate-logo" src="./assets/brand/orion-health.png" alt="ORION Health — respaldo corporativo de salud">
         <h1>ORION Dental App<span class="registered-mark">®</span></h1>
-        <p>Unidad tecnológica · respaldada por ORION Health</p>
+        <p>Unidad tecnológica · respaldada por ORION Health</p><span class="orion-brand-os">ORION Health<br><strong>Clinical OS</strong></span>
       </div>
       <div class="portal-os-intro">
         <div>
@@ -32,17 +33,66 @@
         </div>
         <p>Selecciona un módulo clínico o accede a una herramienta complementaria.</p>
       </div>
+      <!-- Ilustraciones SVG nativas: escalables, accesibles y sin dependencias externas. -->
+      <svg class="orion-portal-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" focusable="false">
+        <defs>
+          <symbol id="orion-art-comunicaciones" viewBox="0 0 120 100">
+            <rect x="12" y="12" width="75" height="51" rx="13"/><path d="M30 62v16l19-15"/><circle cx="34" cy="37" r="3"/><circle cx="49" cy="37" r="3"/><circle cx="64" cy="37" r="3"/>
+            <rect x="69" y="49" width="39" height="39" rx="12"/><circle cx="88.5" cy="62" r="5"/><path d="M78 79c2-10 19-10 21 0"/>
+          </symbol>
+          <symbol id="orion-art-externo" viewBox="0 0 120 100">
+            <rect x="18" y="45" width="82" height="46" rx="5"/><path d="M10 94h99M49 75l25-23m-18 0h18v18"/><circle cx="30" cy="19" r="5"/><circle cx="58" cy="13" r="5"/><circle cx="87" cy="28" r="5"/><circle cx="109" cy="13" r="5"/><path d="M34 17l19-3 29 12 22-11M58 18v27M87 33v12"/>
+          </symbol>
+          <symbol id="orion-art-insumos" viewBox="0 0 120 100">
+            <path d="M17 49l30-14 30 14v33L47 95 17 82zM47 95V62L17 49M47 62l30-13"/><path d="M47 35V17L75 5l29 13v32L78 61M75 5v31M75 36l29-18"/>
+            <path d="M26 66c6-8 13 1 15 4 2-3 9-12 15-4m-30 0c2 10 6 17 9 17 3 0 2-8 6-8s3 8 6 8c4 0 7-10 9-17"/>
+            <circle cx="95" cy="79" r="17"/><path d="M95 70v18M86 79h18"/>
+          </symbol>
+          <symbol id="orion-art-cmf" viewBox="0 0 120 100">
+            <path d="M26 11c-13 9-13 23-10 34l-8 10 10 3v16c7 8 23 13 34 1l9-14-4-15c-3-8-5-24-19-32M20 47l18 4 7-7M19 61l27 3M23 70l22 2"/>
+            <path d="M65 19h42a7 7 0 0 1 7 7v61H65zM75 36h30M75 46h27M75 57h23M75 68h27M75 79h16"/>
+          </symbol>
+          <symbol id="orion-art-endo" viewBox="0 0 120 100">
+            <path d="M20 22c-7-7-17-4-17 12 0 21 9 25 15 50 4 17 11 15 13 2 3-18 8-23 12-9 4 14 9 25 16 8 9-23 16-41 13-56-2-19-15-18-24-11-10 6-19-2-28 4z"/>
+            <path d="M34 37l6 16-4 15M54 36l-8 19 5 15"/>
+            <path d="M102 10l-14 66m5-57l18 4m-16 7l15 4m-20 11l14 3M86 74l-3 19 12-15"/>
+          </symbol>
+          <symbol id="orion-art-orto" viewBox="0 0 120 100">
+            <rect x="6" y="22" width="32" height="57" rx="13"/><rect x="44" y="22" width="32" height="57" rx="13"/><rect x="82" y="22" width="32" height="57" rx="13"/>
+            <path d="M4 53h112"/><rect x="18" y="44" width="14" height="16" rx="2"/><rect x="53" y="44" width="14" height="16" rx="2"/><rect x="90" y="44" width="14" height="16" rx="2"/>
+          </symbol>
+          <symbol id="orion-art-pedia" viewBox="0 0 120 100">
+            <path d="M34 20c-9-8-26-4-26 18 0 18 10 26 14 43 2 10 9 13 13 0 4-14 11-17 15 0 3 12 11 10 14-2 7-23 13-37 9-49-4-14-17-17-25-11-5 3-8 2-14 1z"/>
+            <circle cx="29" cy="43" r="2"/><circle cx="48" cy="43" r="2"/><path d="M27 53q13 13 25 0M75 58c-7-7-16-1-14 7 0 5 4 8 7 9-9 5-13 20-2 23h27c11-3 7-18-2-23 4-2 8-5 7-11-2-9-12-12-18-5"/>
+            <circle cx="77" cy="71" r="2"/><circle cx="91" cy="71" r="2"/><path d="M77 82q7 7 14 0M78 14l-2-10m24 17 9-7M92 8l4-8"/>
+          </symbol>
+          <symbol id="orion-art-armonizacion" viewBox="0 0 120 100">
+            <path d="M47 5C27 12 22 30 26 43L15 56l13 4v13c2 19 27 23 45 12M38 40l13 2M40 52q8 8 17 1M31 72q17 16 43 4"/>
+            <path stroke-dasharray="3 5" d="M40 66q24 9 39-18M50 84q25-6 35-29"/>
+            <path d="M92 19l21 29M86 24l10-7 23 33-10 7zM98 21l9-7M111 56l6 10M118 72c-6-6-8-11-8-13-2 5-10 13-10 18 0 13 18 12 18-5z"/>
+          </symbol>
+          <symbol id="orion-art-instrumental" viewBox="0 0 120 100">
+            <rect x="13" y="26" width="90" height="22" rx="4"/><path d="M21 48v32h73V48M29 12q-7-6 0-13M51 12q-7-6 0-13M74 12q-7-6 0-13"/>
+            <path d="M33 61l15 15M48 61L33 76M60 59v20m0-20 8-7M78 59l8 20m-8-20 8-6"/><circle cx="105" cy="79" r="13"/><path d="M98 79l5 5 10-13"/>
+          </symbol>
+          <symbol id="orion-art-cefalo" viewBox="0 0 120 100">
+            <path d="M24 6C9 18 10 36 19 43l-9 14 13 4v16c6 10 17 16 33 14l16-12M21 36l16 7M27 58l16 3M25 73l25 4"/>
+            <path stroke-dasharray="3 5" d="M8 35l66-20-52 58 48 10M41 18l20 59M10 59l62-8"/>
+            <rect x="76" y="10" width="37" height="76" rx="17"/><path d="M94 16v65M82 42h24M82 57h24M84 71l10 8 11-8"/><circle cx="86" cy="46" r="3"/><circle cx="102" cy="46" r="3"/>
+          </symbol>
+        </defs>
+      </svg>
       <nav class="menu" id="menuApps" aria-label="Módulos ORION Dental App">
-        <button class="menu-btn" data-app="comunicaciones" data-code="01"><span class="title">ORION Comunicaciones Clínicas</span><span class="sub">Base de pacientes, mensajería y seguimiento clínico.</span></button>
-        <a class="menu-btn portal-external-link" data-code="EXT" href="https://script.google.com/macros/s/AKfycbw6aIB8899FUCzxWHqUwtXL9IgObtujp_BJI768vDkuejZj09Qq4S7RYvazR12ISWw/exec" target="_blank" rel="noopener noreferrer" aria-label="Abrir herramienta complementaria de Comunicaciones en una pestaña nueva"><span class="title">Comunicaciones · Acceso externo ↗</span><span class="sub">Herramienta complementaria temporal. Se abre en una nueva pestaña.</span></a>
-        <button class="menu-btn" data-app="insumos" data-code="02"><span class="title">ORION Insumos</span><span class="sub">Gestión y solicitud de biomateriales.</span></button>
-        <button class="menu-btn" data-app="cmf" data-code="03"><span class="title">ORION Clínico CMF</span><span class="sub">Documentos clínicos de Maxilofacial PRO+.</span></button>
-        <button class="menu-btn" data-app="endo" data-code="04"><span class="title">ORION Endodoncia</span><span class="sub">Recetas e indicaciones clínicas de Endodoncia.</span></button>
-        <button class="menu-btn" data-app="orto" data-code="05"><span class="title">ORION Ortodoncia</span><span class="sub">Módulo clínico para Ortodoncia.</span></button>
-        <button class="menu-btn" data-app="odontopediatria" data-code="06"><span class="title">ORION Odontopediatría</span><span class="sub">Módulo clínico para Odontopediatría.</span></button>
-        <button class="menu-btn" data-app="armonizacion" data-code="07"><span class="title">ORION Armonización Orofacial</span><span class="sub">Motores clínicos para toxina, ácido hialurónico, CaHA, PLLA y Skinbooster / mesoterapia.</span></button>
-        <a class="menu-btn" data-code="08" href="./modules/instrumental/index.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir ORION Instrumental y Esterilización en una pestaña nueva"><span class="title">ORION Instrumental y Esterilización ↗</span><span class="sub">Inventario, cajas quirúrgicas, equivalencias funcionales y nóminas de envío.</span></a>
-        <a class="menu-btn" data-code="09" href="./modules/cefalometria/index.html?v=A109" target="_blank" rel="noopener noreferrer" aria-label="Abrir ORION Cefalometría lateral y frontal en una pestaña nueva"><span class="title">ORION Cefalometría lateral y frontal ↗</span><span class="sub">Trazado digital, comprobación manual y manual del método operativo.</span></a>
+        <button class="menu-btn" data-app="comunicaciones" data-code="01"><span class="title">ORION Comunicaciones Clínicas</span><span class="sub">Base de pacientes, mensajería y seguimiento clínico.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-comunicaciones"></use></svg></button>
+        <a class="menu-btn portal-external-link" data-code="EXT" href="https://script.google.com/macros/s/AKfycbw6aIB8899FUCzxWHqUwtXL9IgObtujp_BJI768vDkuejZj09Qq4S7RYvazR12ISWw/exec" target="_blank" rel="noopener noreferrer" aria-label="Abrir herramienta complementaria de Comunicaciones en una pestaña nueva"><span class="title">Comunicaciones · Acceso externo ↗</span><span class="sub">Herramienta complementaria temporal. Se abre en una nueva pestaña.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-externo"></use></svg></a>
+        <button class="menu-btn" data-app="insumos" data-code="02"><span class="title">ORION Insumos</span><span class="sub">Gestión y solicitud de biomateriales.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-insumos"></use></svg></button>
+        <button class="menu-btn" data-app="cmf" data-code="03"><span class="title">ORION Clínico CMF</span><span class="sub">Documentos clínicos de Maxilofacial PRO+.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-cmf"></use></svg></button>
+        <button class="menu-btn" data-app="endo" data-code="04"><span class="title">ORION Endodoncia</span><span class="sub">Recetas e indicaciones clínicas de Endodoncia.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-endo"></use></svg></button>
+        <button class="menu-btn" data-app="orto" data-code="05"><span class="title">ORION Ortodoncia</span><span class="sub">Módulo clínico para Ortodoncia.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-orto"></use></svg></button>
+        <button class="menu-btn" data-app="odontopediatria" data-code="06"><span class="title">ORION Odontopediatría</span><span class="sub">Módulo clínico para Odontopediatría.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-pedia"></use></svg></button>
+        <button class="menu-btn" data-app="armonizacion" data-code="07"><span class="title">ORION Armonización Orofacial</span><span class="sub">Motores clínicos para toxina, ácido hialurónico, CaHA, PLLA y Skinbooster / mesoterapia.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-armonizacion"></use></svg></button>
+        <a class="menu-btn" data-code="08" href="./modules/instrumental/index.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir ORION Instrumental y Esterilización en una pestaña nueva"><span class="title">ORION Instrumental y Esterilización ↗</span><span class="sub">Inventario, cajas quirúrgicas, equivalencias funcionales y nóminas de envío.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-instrumental"></use></svg></a>
+        <a class="menu-btn" data-code="09" href="./modules/cefalometria/index.html?v=A109" target="_blank" rel="noopener noreferrer" aria-label="Abrir ORION Cefalometría lateral y frontal en una pestaña nueva"><span class="title">ORION Cefalometría lateral y frontal ↗</span><span class="sub">Trazado digital, comprobación manual y manual del método operativo.</span><svg class="orion-route-art" aria-hidden="true" focusable="false" viewBox="0 0 120 100"><use href="#orion-art-cefalo"></use></svg></a>
       </nav>
       <div class="sidebar-footer">Selecciona una ruta para abrir el módulo solicitado. El <strong>Paciente Activo para Documento</strong> se conserva entre módulos con sus datos mínimos: <strong>Nombre</strong>, <strong>RUN/RUT</strong> y <strong>Edad</strong>.</div>
     </aside>
