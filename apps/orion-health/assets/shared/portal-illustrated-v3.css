@@ -1,0 +1,184 @@
+/*
+ * ORION Health Clinical OS · Centro de aplicaciones ilustrado v3.0
+ * Reinterpretación implementable del concepto aprobado, sin modificar rutas, eventos ni módulos.
+ * Esta hoja se carga después del bridge de identidad y del UX v2.
+ */
+body.orion-portal.route-selector-mode.orion-ux-v2 {
+  --orion-tile-ink:#142f4a;
+  --orion-tile-muted:#607083;
+  background:#f6f9fc !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .shell {
+  background:linear-gradient(155deg,#f8fbff 0%,#f5f8fb 64%,#e7faff 100%) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .sidebar {
+  justify-content:flex-start !important;
+  padding:clamp(20px,2.5vw,36px) clamp(14px,3.2vw,48px) !important;
+  background:transparent !important;
+  min-height:100dvh !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand,
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu,
+body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro,
+body.orion-portal.route-selector-mode.orion-ux-v2 .sidebar-footer {
+  width:min(100%,1472px) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:126px;
+  grid-template-columns:82px minmax(0,1fr) auto !important;
+  grid-template-rows:auto auto !important;
+  column-gap:23px !important;
+  padding:22px 34px !important;
+  margin-bottom:24px !important;
+  border-radius:23px !important;
+  border:1px solid #123958 !important;
+  background:linear-gradient(112deg,#0b2e4e 0%,#143c60 42%,#0a6b86 76%,#064e73 100%) !important;
+  box-shadow:0 17px 35px rgba(20,69,100,.15) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand::before{
+  content:"";position:absolute;z-index:-1;top:-130px;right:8%;height:310px;width:470px;
+  border:2px solid rgba(129,247,248,.32);border-radius:50%;transform:rotate(-29deg);
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand::after{
+  content:"";position:absolute;z-index:-1;right:-80px;bottom:-145px;width:400px;height:280px;
+  border-radius:50%;background:linear-gradient(40deg,rgba(39,224,229,.19),rgba(7,134,184,.08));
+  pointer-events:none;display:block !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand .portal-corporate-logo{
+  grid-column:1 !important;grid-row:1/span 2 !important;
+  width:77px !important;height:79px !important;max-width:77px !important;max-height:79px !important;
+  background:white;border-radius:12px;object-fit:contain !important;padding:6px;
+  box-shadow:0 5px 14px rgba(2,20,40,.14);
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand h1{
+  grid-column:2 !important;grid-row:1 !important;align-self:end;
+  font-size:clamp(26px,3vw,42px) !important;letter-spacing:-.035em !important;
+  line-height:1.1 !important;font-weight:850 !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .brand p{
+  grid-column:2 !important;grid-row:2 !important;align-self:start;
+  margin-top:7px !important;font-size:clamp(11px,1.15vw,15px) !important;
+  color:rgba(255,255,255,.83) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-brand-os{
+  grid-column:3;grid-row:1/span 2;align-self:center;justify-self:end;
+  border-left:3px solid #67f0e7;padding-left:18px;color:#eefbff;
+  font-size:16px;line-height:1.35;font-weight:500;white-space:nowrap;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-brand-os strong{font-size:19px;font-weight:850;color:#e6fdff;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro{
+  align-items:center;min-height:62px;margin-bottom:17px !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-eyebrow{
+  color:#4c6881 !important;font-size:11px;letter-spacing:.13em;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro h2{
+  position:relative;font-size:clamp(25px,2.5vw,34px) !important;font-weight:850 !important;
+  padding-bottom:12px;letter-spacing:-.04em !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro h2::after{
+  content:"";position:absolute;bottom:0;left:0;width:64px;height:6px;border-radius:999px;
+  background:linear-gradient(90deg,#04b7ca,#4be0df);
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro p{
+  font-size:13px !important;max-width:360px;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  column-gap:15px !important;row-gap:17px !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{
+  --tile-accent:#13b7c7;--tile-art:#0b8ba9;--tile-soft:#d8f9f8;--tile-badge:#c4f4f4;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex !important;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  min-width:0;min-height:185px !important;padding:18px 18px 24px !important;
+  border-radius:19px !important;border:1px solid #d7e4eb !important;
+  background:linear-gradient(125deg,#ffffff 0%,#fff 59%,var(--tile-soft) 100%) !important;
+  color:var(--orion-tile-ink) !important;
+  box-shadow:0 9px 22px rgba(35,85,114,.09),inset 0 1px 0 rgba(255,255,255,.9) !important;
+  transition:transform .17s ease,box-shadow .17s ease,border-color .17s ease !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn::after{
+  content:"";position:absolute;bottom:0;left:0;width:66px;height:5px;border-radius:0 5px 0 0;
+  background:var(--tile-accent);z-index:1;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn::before{
+  content:attr(data-code);display:flex;align-items:center;justify-content:center;flex:none;
+  min-width:38px;height:32px;width:auto;padding:0 8px;
+  margin:0 0 13px !important;background:var(--tile-badge) !important;
+  color:#123d57;font-size:13px;font-weight:850;border-radius:10px;
+  border:0 !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title{
+  max-width:72%;width:auto !important;position:relative;z-index:1;
+  margin:0 0 7px !important;color:#173553 !important;
+  font-size:clamp(14px,1.28vw,18px) !important;line-height:1.25 !important;font-weight:850 !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{
+  max-width:68%;width:auto !important;position:relative;z-index:1;
+  color:#485f75 !important;opacity:1 !important;font-size:clamp(10px,.89vw,12px) !important;
+  line-height:1.5 !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art {
+  position:absolute;right:7px;bottom:16px;z-index:0;width:43%;height:63%;
+  max-width:150px;overflow:visible;color:var(--tile-art);
+  stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.88;pointer-events:none;filter:drop-shadow(0 5px 7px rgba(26,82,114,.08));
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="EXT"]{--tile-accent:#1997ed;--tile-art:#1376b7;--tile-soft:#e6f5ff;--tile-badge:#d3eaff;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="02"]{--tile-accent:#2ec6ac;--tile-art:#0c93a7;--tile-soft:#e0f9f4;--tile-badge:#c9f3ed;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="03"]{--tile-accent:#9074f4;--tile-art:#669add;--tile-soft:#ebeaff;--tile-badge:#e2deff;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="04"]{--tile-accent:#17baa7;--tile-art:#02a1b2;--tile-soft:#e0fbf6;--tile-badge:#d2f5ef;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="05"]{--tile-accent:#19a9ef;--tile-art:#168bc4;--tile-soft:#e0f1ff;--tile-badge:#d1ecff;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="06"]{--tile-accent:#ffbb24;--tile-art:#0c99aa;--tile-soft:#fff4d9;--tile-badge:#d3f4e8;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="07"]{--tile-accent:#9967ed;--tile-art:#6a75cc;--tile-soft:#f1e8ff;--tile-badge:#e7dbff;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="08"]{--tile-accent:#14bda8;--tile-art:#08a6b1;--tile-soft:#e0faf8;--tile-badge:#d2f3f2;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="09"]{--tile-accent:#168de1;--tile-art:#208ad2;--tile-soft:#e3f2ff;--tile-badge:#d4ebff;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn.portal-external-link{
+  border:1px solid #d7e4eb !important;border-style:solid !important;
+  background:linear-gradient(125deg,#fff 0%,#fff 59%,var(--tile-soft) 100%) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:hover{
+  transform:translateY(-4px) !important;border-color:var(--tile-accent) !important;
+  box-shadow:0 17px 30px rgba(35,85,114,.17) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:active{transform:translateY(-1px) !important;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:focus-visible{
+  outline:3px solid #147eaa !important;outline-offset:3px !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .sidebar-footer{
+  margin-top:26px !important;border-top:1px solid #cbdce7;padding-top:15px !important;
+  font-size:12px !important;color:#657589 !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-portal-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+@media(max-width:1190px){
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+}
+@media(max-width:900px){
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{min-height:176px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{font-size:12px !important;}
+}
+@media(max-width:600px){
+  body.orion-portal.route-selector-mode.orion-ux-v2 .sidebar{padding:16px 13px 26px !important;overflow:visible !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .brand{min-height:98px;padding:15px 17px !important;margin-bottom:18px !important;grid-template-columns:56px minmax(0,1fr) !important;column-gap:13px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .brand .portal-corporate-logo{width:56px !important;max-width:56px !important;height:60px !important;max-height:60px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .brand h1{font-size:clamp(20px,5.2vw,28px) !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .brand p{font-size:10px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .orion-brand-os{display:none;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro{display:block;min-height:0;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .portal-os-intro p{margin-top:11px !important;text-align:left !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu{grid-template-columns:1fr !important;gap:12px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{min-height:148px !important;padding:15px 18px 17px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title{font-size:17px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{display:block !important;font-size:11px !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art{width:37%;height:70%;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .sidebar-footer{display:block !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{transition:none !important;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:hover{transform:none !important;}
+}
