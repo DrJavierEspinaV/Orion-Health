@@ -229,6 +229,53 @@ No agregar otro antibiótico sin reevaluación. Disfagia, disnea o extensión ce
 • Cambio de coloración importante (palidez persistente, tono violáceo/negro), frío local marcado, dolor intenso nuevo, sangrado activo o aumento rápido de volumen.
 • Secreción purulenta, fiebre, dehiscencia, mal olor o desprendimiento del injerto.
 • Edema cervical con dificultad respiratoria/deglutoria o compromiso ocular: urgencias.`,
+    ind_absceso_odontogenico: `ABSCESO ODONTOGÉNICO LOCALIZADO — CUIDADOS Y ALERTAS
+Estas indicaciones complementan la evaluación y tratamiento odontológico/maxilofacial. El absceso puede necesitar drenaje y tratamiento de la causa (endodoncia, exodoncia u otra intervención); los cuidados en casa NO lo sustituyen.
+
+✅ MANEJO DOMICILIARIO
+• Mantener higiene oral suave con cepillo blando, evitando traumatizar directamente el área dolorosa. Si puede enjuagar y escupir con seguridad, realizar enjuagues suaves de agua tibia con sal; no enjuagar vigorosamente si hubo cirugía o drenaje reciente.
+• Dieta blanda, temperatura templada; buena hidratación. Evitar alimentos muy calientes, duros o que aumenten el dolor.
+• Tomar únicamente analgésicos y antibióticos si fueron indicados por el profesional, respetando la pauta prescrita. No duplicar antiinflamatorios ni utilizar antibióticos sobrantes.
+• No apretar, pinchar, exprimir ni intentar drenar la colección en casa. No aplicar alcohol, aspirina, sustancias irritantes ni calor intenso sobre la lesión.
+• Si se realizó drenaje, respetar el apósito, dren o controles indicados; no retirarlos ni manipularlos sin autorización.
+• Revisión clínica preferentemente dentro de 24–48 horas, según la evolución y lo indicado por el cirujano. Si la lesión sigue sin tratamiento definitivo, coordinar atención prioritaria.
+
+⚠️ CONSULTA ANTICIPADA / URGENCIAS
+• Aumento de hinchazón, dolor o enrojecimiento; fiebre, escalofríos o decaimiento marcado.
+• Dificultad progresiva para abrir la boca, dolor o dificultad para tragar, salivación anormal o cambios de voz.
+• Aumento rápido del volumen del suelo de boca, lengua, cuello o cercanía del ojo.
+• Dificultad para respirar, tragar saliva, compromiso ocular/visual o progresión rápida: acudir INMEDIATAMENTE a urgencias; no esperar el control.`,
+    ind_absceso_cutaneo: `ABSCESO CUTÁNEO — CUIDADOS DESPUÉS DE EVALUACIÓN Y/O DRENAJE
+El absceso cutáneo puede necesitar incisión y drenaje profesional. No intentar abrirlo en domicilio. Estas recomendaciones no sustituyen la evaluación ni el tratamiento de la causa.
+
+✅ MANEJO DOMICILIARIO
+• Lavar suavemente la piel alrededor con agua y jabón neutro, secar con toques y mantener una cubierta limpia si existe secreción o una herida abierta; cambiarla cuando esté mojada o sucia.
+• Si el equipo tratante lo autorizó y no existe herida quirúrgica que requiera protección específica, aplicar compresas tibias (no calientes) durante 10–15 minutos para aliviar molestias. Suspender ante irritación o aumento del dolor.
+• No presionar, exprimir, pinchar ni manipular la zona. No retirar gasas de empaquetamiento, drenajes o suturas si se indicó mantenerlos hasta control.
+• Lavarse las manos antes y después de curaciones; no compartir toallas. Evitar piscinas y baños de inmersión hasta cierre adecuado.
+• Utilizar medicamentos exactamente como fueron recetados. El drenaje puede ser el tratamiento principal; antibióticos solo cuando el profesional confirme su necesidad.
+• Control de herida en 24–48 horas si fue drenado o según plan quirúrgico, especialmente si hay empaquetamiento o dren.
+
+⚠️ CONSULTA ANTICIPADA / URGENCIAS
+• Enrojecimiento o hinchazón que se extienden, dolor creciente, secreción abundante o mal olor, fiebre o escalofríos.
+• Dolor intenso desproporcionado, piel violácea/negra, ampollas, deterioro general o crecimiento rápido.
+• Lesión próxima al ojo, alteraciones visuales, hinchazón cervical o dificultad para respirar/tragar: atención urgente.`,
+    ind_celulitis_facial_cervical: `CELULITIS FACIAL O CERVICAL — VIGILANCIA DOMICILIARIA SOLO SI EL PROFESIONAL INDICÓ MANEJO AMBULATORIO
+IMPORTANTE: la celulitis de cara y cuello puede progresar a espacios profundos. El manejo en casa SOLO es apropiado después de evaluación clínica, cuando no hay signos de gravedad y existe seguimiento cercano. No demorar la consulta por intentar medidas domésticas.
+
+✅ CUIDADOS EN DOMICILIO
+• Cumplir estrictamente los medicamentos prescritos y el tratamiento del foco (dentario, cutáneo u otro). No automedicarse ni prolongar o cambiar antibióticos por cuenta propia.
+• Reposo relativo e hidratación. Mantener la cabeza algo elevada al descansar si el edema lo permite. Evitar masajes, compresión, calor intenso o manipulación de la zona.
+• Si el origen es odontogénico, higiene oral suave y alimentación blanda según tolerancia; no forzar la apertura de boca.
+• Observar evolución de dolor, temperatura, apertura bucal, extensión del enrojecimiento e hinchazón. Registrar cambios; una fotografía de referencia puede ayudar si el profesional lo recomendó.
+• Control clínico en 24 horas o antes según indicación; la ausencia de mejoría o progresión requiere reevaluación, incluso si se inició antibiótico. Puede necesitar imagen, drenaje u hospitalización.
+
+⚠️ ACUDIR A URGENCIAS SIN DEMORA
+• Edema facial/cervical que aumenta rápidamente; hinchazón bajo la mandíbula, en el suelo de boca o alrededor del ojo; dolor desproporcionado.
+• Dificultad para respirar, tragar saliva o hablar, cambio de voz, babeo, elevación de la lengua o imposibilidad de abrir la boca.
+• Fiebre alta o persistente, escalofríos, confusión, desmayo, decaimiento importante o incapacidad de beber.
+• Dolor ocular, alteración visual, edema periocular o signos de extensión cervical profunda.
+• Si presenta cualquiera de estos signos, NO esperar la próxima dosis ni el control programado: acudir a un servicio de urgencia.`,
     ind_pedia: `CUIDADOS POSTOPERATORIOS PEDIÁTRICOS
 • Un adulto debe supervisar los medicamentos y anotar hora y cantidad; medir con jeringa oral, nunca con cuchara doméstica.
 • Confirmar en el frasco la concentración indicada en la receta; no intercambiar presentaciones manteniendo los mismos ml.
