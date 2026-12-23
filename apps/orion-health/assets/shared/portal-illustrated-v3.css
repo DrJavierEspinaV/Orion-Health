@@ -94,7 +94,7 @@ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{
   --tile-accent:#13b7c7;--tile-art:#0b8ba9;--tile-soft:#d8f9f8;--tile-badge:#c4f4f4;
   position:relative;isolation:isolate;overflow:hidden;
   display:flex !important;flex-direction:column;align-items:flex-start;justify-content:flex-start;
-  min-width:0;min-height:185px !important;padding:18px 18px 24px !important;
+  min-width:0;min-height:196px !important;padding:18px 17px 23px !important;
   border-radius:19px !important;border:1px solid #d7e4eb !important;
   background:linear-gradient(125deg,#ffffff 0%,#fff 59%,var(--tile-soft) 100%) !important;
   color:var(--orion-tile-ink) !important;
@@ -113,20 +113,24 @@ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn::before{
   border:0 !important;
 }
 body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title{
-  max-width:72%;width:auto !important;position:relative;z-index:1;
+  max-width:calc(100% - 103px);width:auto !important;position:relative;z-index:1;
   margin:0 0 7px !important;color:#173553 !important;
   font-size:clamp(14px,1.28vw,18px) !important;line-height:1.25 !important;font-weight:850 !important;
 }
 body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{
-  max-width:68%;width:auto !important;position:relative;z-index:1;
+  max-width:calc(100% - 103px);width:auto !important;position:relative;z-index:1;
   color:#485f75 !important;opacity:1 !important;font-size:clamp(10px,.89vw,12px) !important;
   line-height:1.5 !important;
 }
 body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art {
-  position:absolute;right:7px;bottom:16px;z-index:0;width:43%;height:63%;
-  max-width:150px;overflow:visible;color:var(--tile-art);
-  stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.88;pointer-events:none;filter:drop-shadow(0 5px 7px rgba(26,82,114,.08));
+  position:absolute;right:11px;top:50%;bottom:auto;transform:translateY(-35%);
+  z-index:0;width:88px;height:94px;max-width:88px;overflow:hidden;
+  box-sizing:border-box;padding:10px;color:var(--tile-art);
+  border:1px solid color-mix(in srgb,var(--tile-art) 20%,transparent);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.9),color-mix(in srgb,var(--tile-soft) 70%,white));
+  stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.98;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(26,82,114,.06));
 }
 body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="EXT"]{--tile-accent:#1997ed;--tile-art:#1376b7;--tile-soft:#e6f5ff;--tile-badge:#d3eaff;}
 body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="02"]{--tile-accent:#2ec6ac;--tile-art:#0c93a7;--tile-soft:#e0f9f4;--tile-badge:#c9f3ed;}
@@ -175,10 +179,30 @@ body.orion-portal.route-selector-mode.orion-ux-v2 .orion-portal-sprite{position:
   body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{min-height:148px !important;padding:15px 18px 17px !important;}
   body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title{font-size:17px !important;}
   body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{display:block !important;font-size:11px !important;}
-  body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art{width:37%;height:70%;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art{width:88px;height:94px;right:14px;}
   body.orion-portal.route-selector-mode.orion-ux-v2 .sidebar-footer{display:block !important;}
 }
 @media(prefers-reduced-motion:reduce){
   body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{transition:none !important;}
   body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:hover{transform:none !important;}
+}
+
+/* V3.1 — iconografía clínica consistente y legibilidad garantizada. */
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art .orion-art-accent{
+  stroke-width:2.15;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art .orion-art-secondary{
+  opacity:.55;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art .orion-art-dot{
+  fill:currentColor;stroke:none;
+}
+@media (max-width:1190px) and (min-width:601px){
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title,
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub {max-width:calc(100% - 104px) !important;}
+}
+@media(max-width:360px){
+  body.orion-portal.route-selector-mode.orion-ux-v2 .orion-route-art{width:76px;height:80px;right:9px;padding:9px;}
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title,
+  body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub {max-width:calc(100% - 88px) !important;}
 }
