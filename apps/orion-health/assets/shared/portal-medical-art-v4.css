@@ -1,0 +1,72 @@
+/* ORION Health Clinical OS · Medical Art V4.
+ * Ilustraciones originales renderizadas y exportadas como atlas local; sin red externa.
+ * Solo modifica el Centro de aplicaciones, conservando rutas y módulos.
+ */
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn {
+  position:relative !important;isolation:isolate;
+  min-height:196px !important;overflow:hidden !important;
+  background:linear-gradient(128deg,#fff 0%,#fff 60%,var(--tile-soft) 100%) !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title,
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub {
+  max-width:calc(100% - 110px) !important;
+  width:auto !important;
+  position:relative;z-index:2;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title {
+  font-size:clamp(14px,1.28vw,18px) !important;
+  line-height:1.28 !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .orion-illustration {
+  position:absolute;
+  right:7px;top:47px;
+  width:116px;height:116px;
+  flex:none;z-index:0;
+  border:0;background-color:transparent;
+  background-image:url('../illustrations/orion-medical-art-atlas.jpg');
+  background-repeat:no-repeat;
+  background-size:500% 200%;
+  background-position:0% 0%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 100%);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+  filter:saturate(1.08);
+  transition:transform .24s ease;
+}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:hover .orion-illustration {transform:scale(1.045);}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="01"] .orion-illustration {background-position:0% 0%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="EXT"] .orion-illustration {background-position:25% 0%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="02"] .orion-illustration {background-position:50% 0%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="03"] .orion-illustration {background-position:75% 0%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="04"] .orion-illustration {background-position:100% 0%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="05"] .orion-illustration {background-position:0% 100%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="06"] .orion-illustration {background-position:25% 100%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="07"] .orion-illustration {background-position:50% 100%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="08"] .orion-illustration {background-position:75% 100%;}
+body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn[data-code="09"] .orion-illustration {background-position:100% 100%;}
+@media(max-width:600px){
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn{min-height:154px !important;}
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .orion-illustration{
+   right:12px;top:28px;width:114px;height:114px;
+ }
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title,
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{
+   max-width:calc(100% - 125px) !important;
+ }
+}
+@media(max-width:350px){
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .orion-illustration{
+   width:94px;height:94px;right:9px;top:39px;
+ }
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .title,
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .sub{
+   max-width:calc(100% - 102px) !important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn .orion-illustration{transition:none !important;}
+ body.orion-portal.route-selector-mode.orion-ux-v2 .menu-btn:hover .orion-illustration{transform:none !important;}
+}
