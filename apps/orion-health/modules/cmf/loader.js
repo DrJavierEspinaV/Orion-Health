@@ -19,7 +19,7 @@
     const embedded=window.self!==window.top;
     h=h.replace('</head>',embedded ? "<script>document.documentElement.classList.add('orion-cmf-embedded');<"+"/script></head>" : "</head>");
     h=h.replace('</head>',`<link rel="stylesheet" href="../../assets/shared/health-os-design-tokens-v2.css?v=2.0"><link rel="stylesheet" href="../../assets/shared/health-os-ui-components-v2.css?v=2.0"><link rel="stylesheet" href="../../assets/shared/health-os-ux-modules-v2.css?v=2.0"><link rel="stylesheet" href="./cmf-workflow-123-v1.css?v=1.0"><script>document.documentElement.classList.add('orion-ux-v2');document.documentElement.dataset.orionModule='cmf';</script></head>`);
-    document.open();document.write(h);document.close();
+    h=h.replace('</head>',"<link rel=\"stylesheet\" href=\"../../assets/shared/orion-module-refresh-v1.css?v=1.0.0\"><script defer src=\"../../assets/shared/orion-module-refresh-v1.js?v=1.0.0\"></script>"+'</head>');document.open();document.write(h);document.close();
   }catch(e){
     document.body.textContent='No se pudo cargar ORION Clínico CMF.';
     console.error(e);
