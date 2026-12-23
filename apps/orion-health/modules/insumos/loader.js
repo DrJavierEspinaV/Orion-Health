@@ -232,7 +232,7 @@ window.addEventListener('DOMContentLoaded', function(){
     ]);
     let html = injectModuleEnhancements(source, catalog);
     html=html.replace('</head>',`<link rel="stylesheet" href="../../assets/shared/health-os-design-tokens-v2.css?v=2.0"><link rel="stylesheet" href="../../assets/shared/health-os-ui-components-v2.css?v=2.0"><link rel="stylesheet" href="../../assets/shared/health-os-ux-modules-v2.css?v=2.0"><script>document.documentElement.classList.add('orion-ux-v2');document.documentElement.dataset.orionModule='insumos';</script></head>`);
-    html=html.replace('</head>',"<link rel=\"stylesheet\" href=\"../../assets/shared/orion-module-refresh-v1.css?v=1.0.0\"><script defer src=\"../../assets/shared/orion-module-refresh-v1.js?v=1.0.0\"></script>"+'</head>');
+    html=html.replace('</head>',"<link rel=\"stylesheet\" href=\"../../assets/shared/orion-module-refresh-v1.css?v=1.0.0\"><link rel=\"stylesheet\" href=\"../../assets/shared/orion-module-spaces-v2.css?v=2.0.0\"><script defer src=\"../../assets/shared/orion-module-refresh-v1.js?v=1.0.0\"></script>"+'</head>');
     document.open();
     document.write(html);
     document.close();
