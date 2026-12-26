@@ -84,10 +84,32 @@ test('Plantilla estándar: explicación natural, ortodoncista y adjuntos confirm
  await page.locator('#qxGenerate').click();
  const msg=page.locator('#mensajeTipo');
  await expect(msg).toHaveValue(/Hola \{\{PACIENTE\}\}. ¿Cómo estás\?/);
- await expect(msg).toHaveValue(/Los inferiores presentan una inclinación/);
+ await expect(msg).toHaveValue(/En términos generales, se observan inclinación hacia los molares vecinos y espacio aparentemente insuficiente para la erupción/);
  await expect(msg).toHaveValue(/Dra. Escamilla, tu ortodoncista/);
  await expect(msg).toHaveValue(/📎 Te adjunto:/);
  await expect(msg).toHaveValue(/presupuesto tentativo/i);
  await expect(msg).toHaveValue(/junto a tu apoderado/);
  await expect(msg).toHaveValue(/60 minutos/);
+});
+
+test('Planificacion QX: hallazgos multiples se condensan sin enumerar ni ubicar piezas',async({page})=>{
+ await page.goto('/apps/orion-health/modules/comunicaciones/index.html',{waitUntil:'domcontentloaded'});
+ await page.locator('#tipoMensaje').selectOption('planificacion_qx');
+ for(const tooth of ['1.8','2.8','3.8','4.8'])await page.locator('#qxTeeth input[value="'+tooth+'"]').check();
+ await page.locator('#qxScope').selectOption('3.8');
+ await page.locator('#qxFindings input[value="inclinacion"]').check();
+ await page.locator('#qxFindings input[value="espacio"]').check();
+ await page.locator('#qxFindings input[value="horizontal"]').check();
+ await page.locator('#qxFindings input[value="conducto"]').check();
+ await page.locator('#qxValidated').check();
+ await page.locator('#qxGenerate').click();
+ const text=await page.locator('#mensajeTipo').inputValue();
+ const summary=text.split('\n\n').find(x=>x.startsWith('En términos generales'));
+ expect(summary).toBeTruthy();
+ expect(summary).toContain('inclinación hacia los molares vecinos y espacio aparentemente insuficiente');
+ expect(summary).toContain('posición horizontal');
+ expect(summary).toContain('posible proximidad al conducto mandibular');
+ expect(summary).not.toMatch(/\b(?:1\.8|2\.8|3\.8|4\.8)\b/);
+ expect(summary).not.toMatch(/\bpiezas?\b|\binferiores\b|\bsuperiores\b/i);
+ expect(summary.match(/inclinación/g)).toHaveLength(1);
 });
