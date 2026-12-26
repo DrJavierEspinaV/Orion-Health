@@ -51,6 +51,12 @@
     const qxScript=document.createElement('script');
     qxScript.src='./planificacion-qx-v1.js?v=1.0.1';
     qxScript.async=true;
+    qxScript.onload=()=>{
+      try{
+        window.ORION_QX_INIT?.();
+        if(!document.getElementById('orionQxPanel')) console.error('Planificación QX: script cargado, formulario no montado');
+      }catch(error){console.error('Planificación QX: error montando el formulario',error);}
+    };
     qxScript.onerror=()=>{console.error('No se cargó Planificación QX');};
     document.body.appendChild(qxScript);
   }catch(e){document.body.textContent='No se pudo cargar ORION Comunicaciones Clínicas.';console.error(e);}
