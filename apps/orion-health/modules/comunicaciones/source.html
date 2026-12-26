@@ -357,6 +357,7 @@ button:active, .btn:active{ transform: translateY(0px); box-shadow: 0 6px 12px r
               <option value="infografia">📢 Infografía Educativa</option>
               <option value="promocion">🎁 Promoción Clínica</option>
               <option value="derivacion_whatsapp">💬 Derivación por WhatsApp</option>
+              <option value="planificacion_qx">🦷 Planificación quirúrgica</option>
             </select>
           </div>
         </div>
@@ -595,6 +596,9 @@ button:active, .btn:active{ transform: translateY(0px); box-shadow: 0 6px 12px r
 window.addEventListener('DOMContentLoaded', () => {
 
 const plantillas = {
+  planificacion_qx: `Hola {{PACIENTE}}. Hemos revisado tu evaluación clínica y/o radiográfica. La planificación quirúrgica y los documentos requieren confirmación profesional antes del agendamiento.
+
+{{ADJUNTOS}}`,
   ausente: `Hola {{PACIENTE}}, soy el Dr. Javier Espina Videla (Cirugía Maxilofacial – IntegraMédica Mall Tobalaba).
 
 Notamos que no asististe a tu cita del {{FECHA_HORA}}.
@@ -847,7 +851,7 @@ function setPlantilla(){
   // ✅ Cambio único: WhatsApp Manual también aparece para “Paciente Ausente”.
   // ✅ Derivación mantiene su bloque propio solo para “Derivación por WhatsApp”.
   const showDerivacion = (tipo === 'derivacion_whatsapp');
-  const showWhatsappManual = ['derivacion_whatsapp', 'ausente', 'control', 'control_online'].includes(tipo);
+  const showWhatsappManual = ['derivacion_whatsapp', 'ausente', 'control', 'control_online', 'planificacion_qx'].includes(tipo);
 
   const bd = document.getElementById('bloqueDerivacion');
   const wm = document.getElementById('whatsappManualCard');
