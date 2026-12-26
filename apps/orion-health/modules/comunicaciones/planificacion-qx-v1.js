@@ -10,34 +10,78 @@ function directory(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');retur
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,150)));return true}catch(e){return false}}
 function option(value,label){var o=document.createElement('option');o.value=value;o.textContent=label;return o}
 function describeFinding(x){var f=findings.find(function(y){return y[0]===x.key});var scope=x.scope;return f?f[1].toLowerCase()+(scope==='inferiores'?' en molares inferiores':scope==='superiores'?' en molares superiores':scope==='todas'?' en las piezas seleccionadas':scope?' en pieza '+scope:''):''}
-function build(d){
- var lines=['Hola {{PACIENTE}}. ¿Como estas?'];
+function listNatural(items){
+ return items.length<2?items.join(''):items.slice(0,-1).join(', ')+' y '+items[items.length-1];
+}
+function procedureSummary(d){
+ const t=d.teeth||[];
  if(d.procedure==='terceros'){
-  var desc=d.teeth.length===4?'los cuatro terceros molares':d.teeth.length===1?'el tercer molar '+d.teeth[0]:d.teeth.length?'los terceros molares '+d.teeth.join(', '):'los terceros molares';
-  lines.push('He revisado la evaluacion radiografica y se observa '+desc+(d.development==='no'?'':', '+d.development)+'.');
-  if(d.findings.length)lines.push('Hallazgos seleccionados: '+d.findings.map(describeFinding).join('; ')+'.');
- }else lines.push('Segun la evaluacion clinica, se considera '+d.procedureLabel+'.');
- if(d.note)lines.push('Observacion clinica: '+d.note+'.');
- var names=d.providers.map(function(x){return x.name});
- var prov=names.join(', ').replace(/, ([^,]*)$/,' y $1');
- var why={ortodoncia:'en el contexto del tratamiento ortodoncico',quirurgica:'por indicacion quirurgica',sintomas:'por sintomas recurrentes',patologia:'por patologia asociada',preventiva:'como parte de una evaluacion preventiva'}[d.reason]||'segun la evaluacion clinica';
- if(prov)lines.push('De acuerdo con la indicacion de '+prov+', se propone el tratamiento '+why+'.');
- else lines.push('De acuerdo con nuestra evaluacion, se propone el tratamiento '+why+'.');
- if(d.mode==='detallado')lines.push('La indicacion definitiva y los examenes complementarios seran confirmados por el cirujano tras valorar los antecedentes clinicos e imagenologicos.');
- var docs=[];
- if(d.budget)docs.push('presupuesto tentativo');
- if(d.rx)docs.push('receta prequirurgica validada');
- if(d.instructions)docs.push('indicaciones prequirurgicas');
- if(docs.length)lines.push('Documentos preparados para entrega por separado: '+docs.join(', ')+'.');
- var duration=Math.min(480,Math.max(15,Number(d.duration)||60));
- var sessions=Math.min(5,Math.max(1,Number(d.sessions)||1));
- var center=d.center||'el centro de atencion',room=d.room||'pabellon ambulatorio';
- if(d.mode==='breve')lines.push('Para coordinar la cirugia, consulta en recepcion por la confirmacion del presupuesto, convenios, seguros y la reserva de '+room+' de '+duration+' minutos en '+center+'.');
- else lines.push('Para coordinar la cirugia en '+center+' ('+room+', '+duration+' minutos'+(sessions>1?', '+sessions+' sesiones':'')+'), acude a las ejecutivas de recepcion. Ellas confirmaran el presupuesto definitivo, beneficios y seguros, y la disponibilidad de pabellon.');
- if(d.minor)lines.push('Si eres menor de edad, debes gestionar la coordinacion con tu madre, padre o representante legal.');
- if(d.rx||d.instructions)lines.push('Revisa las indicaciones antes de la cirugia y confirma cualquier pauta farmacologica con tu profesional.');
- lines.push('Quedo atento a tus dudas.\n\nDr. Javier Espina Videla\nCirugia y Traumatologia Bucomaxilofacial');
- return lines.join('\n\n');
+  const desc=t.length===4?'los cuatro terceros molares (muelas del juicio)':t.length===1?'el tercer molar '+t[0]:'los terceros molares '+t.join(', ');
+  const action=t.length===4?'la extracción de los cuatro terceros molares':t.length===1?'la extracción del tercer molar '+t[0]:'la extracción de los terceros molares '+t.join(', ');
+  return {description:desc,action:action};
+ }
+ return {description:d.procedureLabel||'el procedimiento indicado',action:d.procedureLabel||'el procedimiento indicado'};
+}
+function radiographicText(d){
+ if(d.procedure!=='terceros')return 'Según la evaluación clínica, se ha considerado '+(d.procedureLabel||'el procedimiento indicado')+'.';
+ const p=procedureSummary(d);
+ const dev=d.development&&d.development!=='no'?(d.development==='en desarrollo radicular'?', aún en desarrollo de sus raíces':', '+d.development):'';
+ const sentences=['He revisado tu radiografía y se observa la presencia de '+p.description+dev+'.'];
+ const selected=d.teeth||[];
+ const has=(key,scope)=>d.findings.some(f=>f.key===key&&f.scope===scope);
+ const inferior=selected.includes('3.8')||selected.includes('4.8');
+ if(inferior&&has('inclinacion','inferiores')&&has('espacio','inferiores')){
+  sentences.push('Los inferiores presentan una inclinación hacia los segundos molares y aparentemente disponen de poco espacio para su erupción.');
+  const others=d.findings.filter(f=>!(f.scope==='inferiores'&&(f.key==='inclinacion'||f.key==='espacio')));
+  if(others.length)sentences.push('Además, se describen '+others.map(describeFinding).join('; ')+'.');
+ }else if(d.findings.length){
+  sentences.push('En la evaluación se observa '+d.findings.map(describeFinding).join('; ')+'.');
+ }
+ return sentences.join('\n\n');
+}
+function build(d){
+ const standard=d.mode!=='breve'&&d.mode!=='detallado';
+ const p=procedureSummary(d);
+ const names=d.providers.map(x=>x.name);
+ const hasProviders=names.length>0;
+ const oneProvider=d.providers.length===1?d.providers[0]:null;
+ const ortho=oneProvider&&/ortodon/i.test(oneProvider.specialty||'');
+ const source=hasProviders?
+  'De acuerdo con la indicación de '+listNatural(names)+(ortho?', tu ortodoncista':'')+', ':
+  'De acuerdo con nuestra evaluación clínica y radiográfica, ';
+ const reasonText={ortodoncia:'en el contexto del tratamiento ortodóncico',quirurgica:'según la indicación quirúrgica',sintomas:'por los síntomas recurrentes',patologia:'por la patología asociada',preventiva:'tras la evaluación preventiva'}[d.reason]||'según la evaluación clínica';
+ const proposed=source+'se propone '+p.action+' '+reasonText+'.';
+ const duration=Math.min(480,Math.max(15,Number(d.duration)||60));
+ const sessions=Math.min(5,Math.max(1,Number(d.sessions)||1));
+ const center=d.center||'el centro de atención';
+ const room=d.room||'Pabellón Ambulatorio';
+ const booking='Para coordinar la cirugía, '+(d.minor?'debes acudir junto a tu apoderado':'debes dirigirte')+' a las ejecutivas de recepción del Centro Dental para confirmar el valor definitivo del presupuesto, revisar los seguros y convenios asociados y agendar conmigo '+(room==='Pabellón Ambulatorio'?'un Pabellón Ambulatorio':room)+' de '+duration+' minutos'+(sessions>1?', distribuidos en '+sessions+' sesiones':'')+' en '+center+'.';
+ const docLines=[];
+ if(d.budget)docLines.push('• Presupuesto tentativo de la cirugía.');
+ if(d.rx)docLines.push('• Receta médica prequirúrgica.');
+ if(d.instructions)docLines.push('• Indicaciones prequirúrgicas.');
+ const docs=docLines.length?
+  (d.attached?'📎 Te adjunto:':'📎 Documentos disponibles para entregar por separado:')+'\n'+docLines.join('\n'):
+  '';
+ const lines=['Hola {{PACIENTE}}. ¿Cómo estás?'];
+ if(d.mode==='breve'){
+  lines.push('Tras revisar tu evaluación, '+(d.procedure==='terceros'?'se propone '+p.action: 'se propone '+p.action)+'.');
+  lines.push(proposed);
+  if(docs)lines.push(docs);
+  lines.push(booking);
+ }else{
+  lines.push(radiographicText(d));
+  if(d.note)lines.push('Observación clínica: '+d.note+'.');
+  lines.push(proposed);
+  if(d.mode==='detallado')lines.push('La indicación definitiva y los exámenes complementarios se confirmarán según la evaluación clínica y radiográfica. En la consulta podrás resolver tus dudas sobre el procedimiento y su recuperación.');
+  if(docs)lines.push(docs);
+  lines.push('🏥 Agendamiento\n'+booking);
+ }
+ if(d.rx||d.instructions)lines.push('Recuerda revisar con anticipación la receta y las indicaciones prequirúrgicas disponibles y confirmar la pauta médica con tu profesional.');
+ if(d.minor&&d.mode==='detallado')lines.push('Durante la coordinación y el procedimiento deberás contar con tu apoderado o representante legal.');
+ lines.push('Quedo atento a cualquier consulta que tengas tú o tu familia.');
+ lines.push('Dr. Javier Espina Videla\nCirujano Maxilofacial\n'+center);
+ return lines.filter(Boolean).join('\n\n');
 }
 function init(){
  var tipo=$('#tipoMensaje'),message=$('#mensajeTipo');if(!tipo||!message||$('#orionQxPanel'))return;
@@ -72,8 +116,9 @@ function init(){
  '<div class="orion-qx-docs"><label><input id="qxBudget" type="checkbox"> Presupuesto disponible</label>',
  '<label><input id="qxRx" type="checkbox"> Receta prequirurgica validada</label>',
  '<label><input id="qxInstructions" type="checkbox"> Indicaciones disponibles</label>',
- '<label><input id="qxMinor" type="checkbox"> Paciente menor de edad</label></div>',
- '<small>Esta seleccion no adjunta archivos ni consulta ANX-E. Usa el flujo de adjuntos existente y confirma la informacion en recepcion.</small></details>',
+ '<label><input id="qxMinor" type="checkbox"> Paciente menor de edad</label>',
+ '<label><input id="qxAttached" type="checkbox"> Confirmo que los documentos seleccionados ya están adjuntos o enlazados</label></div>',
+ '<small>La opción «Te adjunto» exige confirmar el envío de los documentos por el mecanismo habitual. Esta selección no genera ni adjunta archivos ni consulta ANX-E.</small></details>',
  '<div class="orion-qx-actions"><label><input type="checkbox" id="qxValidated"> Confirmo hallazgos y antecedentes clinicos.</label>',
  '<button class="orion-qx-btn primary" id="qxGenerate" type="button">Generar mensaje</button>',
  '<span id="qxStatus" role="status" aria-live="polite"></span></div>'
@@ -124,7 +169,7 @@ function init(){
    teeth:pieces,development:$('#qxDevelopment').value,findings:fs,note:clean($('#qxNote').value,500),
    providers:directory().filter(function(x){return selected.includes(x.id)}),center:clean($('#qxCenter').value,120),room:$('#qxRoom').value,
    duration:$('#qxDuration').value,sessions:$('#qxSessions').value,mode:$('#qxMode').value,minor:$('#qxMinor').checked,
-   budget:$('#qxBudget').checked,rx:$('#qxRx').checked,instructions:$('#qxInstructions').checked};
+   budget:$('#qxBudget').checked,rx:$('#qxRx').checked,instructions:$('#qxInstructions').checked,attached:$('#qxAttached').checked};
   message.value=build(d);message.dispatchEvent(new Event('input',{bubbles:true}));
   $('#qxStatus').textContent='Mensaje generado. Revisalo y adjunta los documentos en el flujo existente.';
  });
