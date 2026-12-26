@@ -1,0 +1,32 @@
+/* ORION Health Clinical OS — Comunicación Quirúrgica V1 */
+.orion-qx-panel{display:block;box-sizing:border-box;min-width:0;margin:10px 0 12px;padding:clamp(12px,1.3vw,18px);border:1px solid #cde2eb;border-radius:14px;background:linear-gradient(140deg,#fff 10%,#f4fcff 100%);box-shadow:0 5px 16px rgba(27,79,111,.07);color:#193a54}
+.orion-qx-panel[hidden]{display:none!important}
+.orion-qx-panel *{box-sizing:border-box}
+.orion-qx-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #d7e7ef}
+.orion-qx-head strong{font-size:16px;font-weight:850;color:#163e5c}
+.orion-qx-head small,.orion-qx-panel small{font-size:11px;color:#5d788d;line-height:1.45}
+.orion-qx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.orion-qx-grid>label,.orion-qx-fold>label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:750;color:#3b5d73;min-width:0}
+.orion-qx-panel :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;min-height:35px;padding:8px 10px;border:1px solid #cfdee7;border-radius:9px;background:#fff;color:#143651;font:inherit;font-size:12px}
+.orion-qx-panel textarea{resize:vertical}
+.orion-qx-panel :is(input,select,textarea,button):focus-visible{outline:2px solid #159ab3;outline-offset:2px}
+.orion-qx-fold{display:block;border:1px solid #dceaf1;border-radius:11px;background:rgba(255,255,255,.9);padding:0 11px 10px;margin:9px 0}
+.orion-qx-fold:not([open]){padding-bottom:0}
+.orion-qx-fold>summary{padding:12px 2px;font-size:12px;font-weight:800;cursor:pointer;color:#18415d}
+.orion-qx-teeth,.orion-qx-docs,.orion-qx-findings{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:flex-start;margin:8px 0 12px}
+.orion-qx-teeth>label{border:1px solid #cbe1ed;background:#eaf7fa;border-radius:10px;padding:7px 11px;font-weight:800}
+.orion-qx-findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.orion-qx-findings>label,.orion-qx-docs>label,.orion-qx-teeth>label,.orion-qx-actions>label{display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.4;color:#31536b;cursor:pointer}
+.orion-qx-panel input[type=checkbox]{flex:none;width:15px;height:15px;accent-color:#087c9e;margin:0}
+.orion-qx-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.orion-qx-btn{border:1px solid #a5c9d8;border-radius:9px;background:#fff;color:#1f506b;font-size:11px;font-weight:800;cursor:pointer;padding:9px 11px;min-height:35px;align-self:end}
+.orion-qx-btn:hover{background:#eaf7fb}
+.orion-qx-btn.primary{background:#194c6a;border-color:#194c6a;color:white}
+.orion-qx-btn.primary:hover{background:#0e6980}
+.orion-qx-providers{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 11px;color:#65788a;font-size:11px}
+.orion-qx-provider{display:inline-flex;align-items:center;gap:8px;border:1px solid #c6e1e9;border-radius:999px;padding:5px 8px;background:#eaf8fa;color:#1c536b}
+.orion-qx-provider button{background:transparent;color:#1c536b;border:0;cursor:pointer;font-weight:900;font-size:15px}
+.orion-qx-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-top:10px}
+.orion-qx-actions #qxStatus{flex:1 1 100%;font-size:11px;color:#385e74}
+@media(max-width:720px){.orion-qx-grid,.orion-qx-findings,.orion-qx-docs{grid-template-columns:minmax(0,1fr)}.orion-qx-panel{padding:11px}.orion-qx-head strong{font-size:14px}.orion-qx-btn{width:100%}}
+@media print{.orion-qx-panel{display:none!important}}
