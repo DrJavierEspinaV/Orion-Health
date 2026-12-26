@@ -40,7 +40,6 @@ function radiographicText(d){
  return sentences.join('\n\n');
 }
 function build(d){
- const standard=d.mode!=='breve'&&d.mode!=='detallado';
  const p=procedureSummary(d);
  const names=d.providers.map(x=>x.name);
  const hasProviders=names.length>0;
@@ -50,9 +49,9 @@ function build(d){
   'De acuerdo con la indicación de '+listNatural(names)+(ortho?', tu ortodoncista':'')+', ':
   'De acuerdo con nuestra evaluación clínica y radiográfica, ';
  const reasonText={ortodoncia:'en el contexto del tratamiento ortodóncico',quirurgica:'según la indicación quirúrgica',sintomas:'por los síntomas recurrentes',patologia:'por la patología asociada',preventiva:'tras la evaluación preventiva'}[d.reason]||'según la evaluación clínica';
- const proposed=source+'se propone '+p.action+' '+reasonText+'.';
- const duration=Math.min(480,Math.max(15,Number(d.duration)||60));
  const sessions=Math.min(5,Math.max(1,Number(d.sessions)||1));
+ const proposed=source+'se propone '+p.action+' '+reasonText+(sessions===1?' en una sola sesión':', en '+sessions+' sesiones')+'.';
+ const duration=Math.min(480,Math.max(15,Number(d.duration)||60));
  const center=d.center||'el centro de atención';
  const room=d.room||'Pabellón Ambulatorio';
  const booking='Para coordinar la cirugía, '+(d.minor?'debes acudir junto a tu apoderado':'debes dirigirte')+' a las ejecutivas de recepción del Centro Dental para confirmar el valor definitivo del presupuesto, revisar los seguros y convenios asociados y agendar conmigo '+(room==='Pabellón Ambulatorio'?'un Pabellón Ambulatorio':room)+' de '+duration+' minutos'+(sessions>1?', distribuidos en '+sessions+' sesiones':'')+' en '+center+'.';
@@ -65,7 +64,6 @@ function build(d){
   '';
  const lines=['Hola {{PACIENTE}}. ¿Cómo estás?'];
  if(d.mode==='breve'){
-  lines.push('Tras revisar tu evaluación, '+(d.procedure==='terceros'?'se propone '+p.action: 'se propone '+p.action)+'.');
   lines.push(proposed);
   if(docs)lines.push(docs);
   lines.push(booking);
