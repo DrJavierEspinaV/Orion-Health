@@ -41,9 +41,11 @@ test('Planificacion QX: validacion profesional, multiples derivadores y mensaje 
  await page.locator('#qxGenerate').click();
  const msg=page.locator('#mensajeTipo');
  await expect(msg).toHaveValue(/Escamilla y Dr. Gonzalez/);
- await expect(msg).toHaveValue(/1\.8, 2\.8, 3\.8, 4\.8/);
+ await expect(msg).toHaveValue(/los cuatro terceros molares \(muelas del juicio\)/);
  await expect(msg).toHaveValue(/60 minutos/);
- await expect(msg).toHaveValue(/Documentos preparados para entrega por separado/);
+ await expect(msg).toHaveValue(/Documentos disponibles para entregar por separado/);
+ await expect(msg).not.toHaveValue(/Te adjunto/);
+ await expect(msg).toHaveValue(/en una sola sesión/);
  await msg.fill('Texto editado por el profesional');
  await expect(msg).toHaveValue('Texto editado por el profesional');
 });
@@ -59,5 +61,33 @@ test('Planificacion QX: rechaza hallazgos para pieza no seleccionada y no invent
  await expect(page.locator('#qxStatus')).toContainText('no seleccionada');
  await page.locator('#qxScope').selectOption('superiores');
  await page.locator('#qxGenerate').click();
- await expect(page.locator('#mensajeTipo')).not.toHaveValue(/Documentos preparados/);
+ await expect(page.locator('#mensajeTipo')).not.toHaveValue(/Documentos disponibles/);
+});
+
+test('Plantilla estándar: explicación natural, ortodoncista y adjuntos confirmados',async({page})=>{
+ await page.goto('/apps/orion-health/modules/comunicaciones/index.html',{waitUntil:'domcontentloaded'});
+ await page.locator('#tipoMensaje').selectOption('planificacion_qx');
+ for(const tooth of ['1.8','2.8','3.8','4.8'])await page.locator('#qxTeeth input[value="'+tooth+'"]').check();
+ await page.locator('#qxFindings input[value="inclinacion"]').check();
+ await page.locator('#qxFindings input[value="espacio"]').check();
+ await page.locator('#qxDevelopment').selectOption('en desarrollo radicular');
+ await page.locator('#qxTitle').selectOption('Dra.');
+ await page.locator('#qxProviderName').fill('Escamilla');
+ await page.locator('#qxProviderSpecialty').fill('Ortodoncia');
+ await page.locator('#qxSaveProvider').click();
+ await page.locator('#qxMinor').check();
+ await page.locator('#qxBudget').check();
+ await page.locator('#qxRx').check();
+ await page.locator('#qxInstructions').check();
+ await page.locator('#qxAttached').check();
+ await page.locator('#qxValidated').check();
+ await page.locator('#qxGenerate').click();
+ const msg=page.locator('#mensajeTipo');
+ await expect(msg).toHaveValue(/Hola \{\{PACIENTE\}\}. ¿Cómo estás\?/);
+ await expect(msg).toHaveValue(/Los inferiores presentan una inclinación/);
+ await expect(msg).toHaveValue(/Dra. Escamilla, tu ortodoncista/);
+ await expect(msg).toHaveValue(/📎 Te adjunto:/);
+ await expect(msg).toHaveValue(/presupuesto tentativo/i);
+ await expect(msg).toHaveValue(/junto a tu apoderado/);
+ await expect(msg).toHaveValue(/60 minutos/);
 });
