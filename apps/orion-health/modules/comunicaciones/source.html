@@ -1680,10 +1680,10 @@ function buildMessage(r, estadoLabel, tipoRetraso='', minutosEstimados=''){
   const allLinks = linksFila.length ? linksFila : linksGenerales;
   if(allLinks.length) partes.push('Adjuntos:\n' + allLinks.map((l,i)=>`${i+1}. ${l}`).join('\n'));
 
-  const adjStr = partes.length ? partes.join('\n\n') : '[sin adjuntos]';
+  const adjStr = partes.length ? partes.join('\n\n') : (tipo === 'planificacion_qx' ? '' : '[sin adjuntos]');
 
   if(/\{\{ADJUNTOS\}\}/.test(base)){ base = base.replace(/\{\{ADJUNTOS\}\}/g, adjStr); }
-  else{ base = `${base}\n\n${adjStr}`; }
+  else if(adjStr){ base = `${base}\n\n${adjStr}`; }
 
   if(tipo === 'ausente'){ base = base.replace(/\{\{ESTADO\}\}/g, estadoLabel||''); }
   else{ base = base.replace(/\{\{ESTADO\}\}/g, ''); }
