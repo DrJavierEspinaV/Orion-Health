@@ -43,7 +43,15 @@
     h=h.replace('</head>',`<link rel="stylesheet" href="../../assets/shared/health-os-design-tokens-v2.css?v=2.0"><link rel="stylesheet" href="../../assets/shared/health-os-ui-components-v2.css?v=2.0"><link rel="stylesheet" href="../../assets/shared/health-os-ux-modules-v2.css?v=2.0"><script>document.documentElement.classList.add('orion-ux-v2');document.documentElement.dataset.orionModule='comunicaciones';</script></head>`);
     h=h.replace('</head>','<link rel="stylesheet" href="./audit-session-v1.css?v=1.6"><link rel="stylesheet" href="./panel-ux-v1.css?v=1.1"></head>');
     h=h.replace('</head>','<link rel="stylesheet" href="./planificacion-qx-v1.css?v=1.0.0"></head>');
-    h=h.replace('</body>','<script defer src="./planificacion-qx-v1.js?v=1.0.0"></script></body>');
+    // Planificacion QX: cargar después de document.close, sin depender de defer dentro de document.write.
+
     h=h.replace("Orion Comunicaciones Clínicas <span class=\"r\">®</span> — v5.7 PRO_BD","ORION Comunicaciones Clínicas <span class=\"r\">®</span> — V5.7.19");h=h.replace('</head>',"<link rel=\"stylesheet\" href=\"../../assets/shared/orion-module-refresh-v1.css?v=1.0.0\"><link rel=\"stylesheet\" href=\"../../assets/shared/orion-module-spaces-v2.css?v=2.0.0\"><script defer src=\"../../assets/shared/orion-module-refresh-v1.js?v=1.0.0\"></script>"+'</head>');document.open();document.write(h);document.close();
+    // Un módulo cargado mediante document.write puede omitir la ejecución fiable de defer.
+    // Inyección explícita, con versión de caché e indicador de fallo (sin afectar SAP/Google).
+    const qxScript=document.createElement('script');
+    qxScript.src='./planificacion-qx-v1.js?v=1.0.1';
+    qxScript.async=true;
+    qxScript.onerror=()=>{console.error('No se cargó Planificación QX');};
+    document.body.appendChild(qxScript);
   }catch(e){document.body.textContent='No se pudo cargar ORION Comunicaciones Clínicas.';console.error(e);}
 })();
