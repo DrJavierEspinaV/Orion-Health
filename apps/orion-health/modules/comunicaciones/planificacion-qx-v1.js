@@ -133,5 +133,12 @@ function init(){
  loadSelect();renderProviders();toggle();
  window.ORION_QX_BUILD_MESSAGE=build;
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+// La fuente clínica se inyecta mediante document.write; el evento DOMContentLoaded
+// puede haberse emitido antes de cargar el archivo externo. Intentar inmediatamente
+// y repetir sin duplicar el panel gracias a la guarda por id.
+window.ORION_QX_INIT=init;
+init();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+setTimeout(init,50);
+setTimeout(init,400);
 })();
