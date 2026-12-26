@@ -40,7 +40,7 @@ function summarizeFindings(rows){
  if(selected.has('conducto'))items.push('posible proximidad al conducto mandibular');
  if(selected.has('seno'))items.push('posible proximidad al seno maxilar');
  if(selected.has('segundo'))items.push('posible compromiso de los molares vecinos');
- const output=items.length?'En términos generales, se observan '+listNatural(items)+'.':'';
+ const output=items.length?'En términos generales, los hallazgos incluyen '+listNatural(items)+'.':'';
  const further=selected.has('cbct')?'Se recomienda evaluar la necesidad de un CBCT complementario.':'';
  return [output,further].filter(Boolean).join(' ');
 }
