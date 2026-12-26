@@ -49,7 +49,7 @@
     // Un módulo cargado mediante document.write puede omitir la ejecución fiable de defer.
     // Inyección explícita, con versión de caché e indicador de fallo (sin afectar SAP/Google).
     const qxScript=document.createElement('script');
-    qxScript.src='./planificacion-qx-v1.js?v=1.1.0';
+    qxScript.src='./planificacion-qx-v1.js?v=1.1.1';
     qxScript.async=true;
     qxScript.onload=()=>{
       try{

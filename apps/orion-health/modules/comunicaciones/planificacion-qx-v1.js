@@ -22,21 +22,35 @@ function procedureSummary(d){
  }
  return {description:d.procedureLabel||'el procedimiento indicado',action:d.procedureLabel||'el procedimiento indicado'};
 }
+// Resumen agrupado para el paciente: deduplica las características y omite
+// nomenclatura dental y ubicación por pieza. La validación individual permanece en el formulario.
+function summarizeFindings(rows){
+ const selected=new Set((Array.isArray(rows)?rows:[]).map(function(x){return x.key}));
+ if(!selected.size)return '';
+ const items=[];
+ if(selected.has('inclinacion')&&selected.has('espacio')){
+   items.push('inclinación hacia los molares vecinos y espacio aparentemente insuficiente para la erupción');
+ }else{
+   if(selected.has('inclinacion'))items.push('inclinación hacia los molares vecinos');
+   if(selected.has('espacio'))items.push('espacio aparentemente insuficiente para la erupción');
+ }
+ if(selected.has('horizontal'))items.push('posición horizontal');
+ if(selected.has('incluido'))items.push('inclusión ósea');
+ if(selected.has('parcial'))items.push('erupción parcial');
+ if(selected.has('conducto'))items.push('posible proximidad al conducto mandibular');
+ if(selected.has('seno'))items.push('posible proximidad al seno maxilar');
+ if(selected.has('segundo'))items.push('posible compromiso de los molares vecinos');
+ const output=items.length?'En términos generales, los hallazgos incluyen '+listNatural(items)+'.':'';
+ const further=selected.has('cbct')?'Se recomienda evaluar la necesidad de un CBCT complementario.':'';
+ return [output,further].filter(Boolean).join(' ');
+}
 function radiographicText(d){
  if(d.procedure!=='terceros')return 'Según la evaluación clínica, se ha considerado '+(d.procedureLabel||'el procedimiento indicado')+'.';
  const p=procedureSummary(d);
  const dev=d.development&&d.development!=='no'?(d.development==='en desarrollo radicular'?', aún en desarrollo de sus raíces':', '+d.development):'';
  const sentences=['He revisado tu radiografía y se observa la presencia de '+p.description+dev+'.'];
- const selected=d.teeth||[];
- const has=(key,scope)=>d.findings.some(f=>f.key===key&&f.scope===scope);
- const inferior=selected.includes('3.8')||selected.includes('4.8');
- if(inferior&&has('inclinacion','inferiores')&&has('espacio','inferiores')){
-  sentences.push('Los inferiores presentan una inclinación hacia los segundos molares y aparentemente disponen de poco espacio para su erupción.');
-  const others=d.findings.filter(f=>!(f.scope==='inferiores'&&(f.key==='inclinacion'||f.key==='espacio')));
-  if(others.length)sentences.push('Además, se describen '+others.map(describeFinding).join('; ')+'.');
- }else if(d.findings.length){
-  sentences.push('En la evaluación se observa '+d.findings.map(describeFinding).join('; ')+'.');
- }
+ const summary=summarizeFindings(d.findings);
+ if(summary)sentences.push(summary);
  return sentences.join('\n\n');
 }
 function build(d){
