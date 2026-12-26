@@ -84,7 +84,7 @@ test('Plantilla estándar: explicación natural, ortodoncista y adjuntos confirm
  await page.locator('#qxGenerate').click();
  const msg=page.locator('#mensajeTipo');
  await expect(msg).toHaveValue(/Hola \{\{PACIENTE\}\}. ¿Cómo estás\?/);
- await expect(msg).toHaveValue(/En términos generales, se observan inclinación hacia los molares vecinos y espacio aparentemente insuficiente para la erupción/);
+ await expect(msg).toHaveValue(/En términos generales, los hallazgos incluyen inclinación hacia los molares vecinos y espacio aparentemente insuficiente para la erupción/);
  await expect(msg).toHaveValue(/Dra. Escamilla, tu ortodoncista/);
  await expect(msg).toHaveValue(/📎 Te adjunto:/);
  await expect(msg).toHaveValue(/presupuesto tentativo/i);
